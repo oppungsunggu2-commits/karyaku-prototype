@@ -1,0 +1,2394 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KARYAKU - Pameran Digital & Perpustakaan Referensi FIKOM Unika</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        maroon: {
+                            700: '#8a2337',
+                            800: '#6b1d2f',
+                            900: '#521422',
+                            950: '#380c16'
+                        },
+                        brand: {
+                            orange: '#ea580c',
+                            gold: '#ca8a04'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .bg-maroon-gradient {
+            background: linear-gradient(135deg, #6b1d2f 0%, #380c16 100%);
+        }
+        .bg-flame-gradient {
+            background: linear-gradient(135deg, #ea580c 0%, #ca8a04 100%);
+        }
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #facc15 0%, #ca8a04 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.35s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        :root {
+            --karyaku-bg: #09070a;
+            --karyaku-panel: rgba(24, 18, 24, 0.88);
+            --karyaku-panel-soft: rgba(38, 27, 36, 0.72);
+            --karyaku-border: rgba(255, 213, 158, 0.12);
+            --karyaku-maroon: #701d36;
+            --karyaku-gold: #d9ae68;
+        }
+        body {
+            background:
+                radial-gradient(circle at 12% 8%, rgba(112, 29, 54, 0.22), transparent 24rem),
+                radial-gradient(circle at 88% 14%, rgba(217, 174, 104, 0.08), transparent 20rem),
+                var(--karyaku-bg) !important;
+            color: #e8e1e5 !important;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.16;
+            background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+            background-size: 44px 44px;
+        }
+        header.bg-white,
+        aside.bg-white,
+        footer.bg-white,
+        .bg-white {
+            background: var(--karyaku-panel) !important;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+        .border-slate-100, .border-slate-200, .border-slate-300 { border-color: var(--karyaku-border) !important; }
+        .bg-slate-50, .bg-slate-100 { background: rgba(255,255,255,.045) !important; }
+        .bg-slate-900 { background: rgba(12, 9, 12, .94) !important; }
+        .text-slate-900, .text-slate-800 { color: #f7f2f4 !important; }
+        .text-slate-700, .text-slate-600 { color: #d1c7cc !important; }
+        .text-slate-500, .text-slate-400 { color: #9d9298 !important; }
+        .text-slate-300 { color: #c8bdc2 !important; }
+        .bg-maroon-gradient {
+            background:
+                linear-gradient(135deg, rgba(112,29,54,.96), rgba(49,12,27,.98)),
+                radial-gradient(circle at 85% 20%, rgba(217,174,104,.18), transparent 18rem) !important;
+            box-shadow: 0 24px 60px rgba(0,0,0,.38), inset 0 1px rgba(255,255,255,.08);
+        }
+        .bg-maroon-50 { background: rgba(112,29,54,.18) !important; }
+        .text-maroon-800, .text-maroon-900 { color: #e1b778 !important; }
+        .bg-maroon-800 { background: linear-gradient(135deg, #70203a, #9a304f) !important; }
+        .hover\:bg-maroon-900:hover { background: #70203a !important; }
+        .shadow-sm, .shadow-lg, .shadow-xl, .shadow-2xl { box-shadow: 0 18px 45px rgba(0,0,0,.28) !important; }
+        .rounded-2xl, .rounded-3xl {
+            border-color: var(--karyaku-border);
+            transform-style: preserve-3d;
+        }
+        main button, main a, .premium-card {
+            transition: transform .22s ease, border-color .22s ease, background .22s ease, box-shadow .22s ease;
+        }
+        main button:hover, main a:hover {
+            filter: brightness(1.06);
+        }
+        .grid > div.bg-white:hover, .bg-white.rounded-3xl:hover {
+            border-color: rgba(217,174,104,.28);
+            transform: translateY(-3px);
+        }
+        input, textarea, select {
+            background: rgba(12, 9, 12, .72) !important;
+            border-color: rgba(255,255,255,.12) !important;
+            color: #f6f1f3 !important;
+        }
+        input::placeholder, textarea::placeholder { color: #81787d !important; }
+        input:focus, textarea:focus, select:focus { border-color: #b45d77 !important; box-shadow: 0 0 0 3px rgba(112,29,54,.22) !important; }
+        ::-webkit-scrollbar-track { background: #100c10; }
+        ::-webkit-scrollbar-thumb { background: #4a2633; }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="h-full bg-slate-100 text-slate-800 antialiased flex flex-col">
+
+    <!-- App Root Container -->
+    <div id="app" class="min-h-full flex flex-col">
+        <!-- Rendered dynamically by JavaScript state -->
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 max-w-sm bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-maroon-700/40 flex items-center space-x-3">
+        <div id="toast-icon" class="text-orange-500 text-xl"><i class="fa-solid fa-circle-check"></i></div>
+        <div>
+            <h4 id="toast-title" class="font-bold text-sm">Berhasil</h4>
+            <p id="toast-desc" class="text-xs text-slate-300">Aksi berhasil dilakukan.</p>
+        </div>
+    </div>
+
+    <script src="dokumen-demo/manifest.js"></script>
+    <!-- JavaScript Application Logic -->
+    <script>
+      // Logo dengan ukuran proporsional melebar agar tampil besar dan jelas
+        const officialLogoHTML = (sizeClass = 'w-56 h-24') => `
+            <div class="${sizeClass} rounded-2xl bg-white p-1 shadow-md border border-slate-200 flex items-center justify-center relative overflow-hidden flex-shrink-0 mx-auto">
+                <img src="Gambar/logo_karyaku.jpg" alt="Logo Karyaku" class="w-full h-full object-cover scale-125">
+            </div>
+        `;
+
+        const projectBlueprints = [
+            {
+                category: 'Software',
+                items: [
+                    { title: 'Sistem Pakar Diagnosa Penyakit Tanaman', desc: 'Aplikasi berbasis web untuk memprediksi penyakit tanaman dengan basis aturan dan dashboard analisis agrikultur.', link: 'https://github.com/demo/sistem-pakar-tanaman', thumb: 'https://placehold.co/600x400/6b1d2f/ffffff?text=Sistem+Pakar' },
+                    { title: 'Smart Inventory Dashboard UMKM', desc: 'Dashboard stok otomatis untuk UMKM yang memantau inventaris, penjualan, dan kebutuhan restock berbasis web.', link: 'https://github.com/demo/smart-inventory-dashboard', thumb: 'https://placehold.co/600x400/8a2337/fdf2f8?text=Inventory+Dashboard' },
+                    { title: 'E-Learning Platform FIKOM', desc: 'Aplikasi LMS interaktif untuk materi, tugas, dan progress belajar mahasiswa dengan rute modul berbasis role.', link: 'https://github.com/demo/elearning-fikom', thumb: 'https://placehold.co/600x400/521422/facc15?text=E-Learning' },
+                    { title: 'Aplikasi Deteksi Plagiarisme', desc: 'Sistem backend berbasis algoritma similarity untuk mengecek kemiripan naskah tugas dan jurnal mahasiswa.', link: 'https://github.com/demo/plagiarism-checker', thumb: 'https://placehold.co/600x400/7a1f2a/ffffff?text=Plagiarism+Checker' },
+                    { title: 'Sistem Informasi Reservasi Ruangan', desc: 'Platform reservasi ruang kelas dan fasilitas kampus yang terintegrasi dengan jadwal dan notifikasi.', link: 'https://github.com/demo/room-reservation', thumb: 'https://placehold.co/600x400/9f1239/fee2e2?text=Room+Reservation' },
+                    { title: 'Marketplace Produk Mahasiswa', desc: 'Marketplace kreatif mahasiswa untuk menjual karya digital, desain, dan jasa teknologi.', link: 'https://github.com/demo/student-marketplace', thumb: 'https://placehold.co/600x400/5b1a2d/fef3c7?text=Student+Marketplace' },
+                    { title: 'Sistem Monitoring Kinerja Lab', desc: 'Dashboard pemantauan kegiatan praktikum dan perangkat lab dengan log aktivitas berbasis web.', link: 'https://github.com/demo/lab-monitoring', thumb: 'https://placehold.co/600x400/7c2d12/fef3c7?text=Lab+Monitoring' },
+                    { title: 'Smart Scheduling Assistant', desc: 'Asisten penjadwalan otomatis untuk tugas dan kegiatan akademik mahasiswa menggunakan aturan prioritas.', link: 'https://github.com/demo/smart-scheduler', thumb: 'https://placehold.co/600x400/701a75/f3e8ff?text=Smart+Scheduler' },
+                    { title: 'Portal Lowongan Kerja Mahasiswa', desc: 'Platform rekrutmen internal kampus untuk mempublikasikan lowongan dan mengelola lamaran.', link: 'https://github.com/demo/career-portal', thumb: 'https://placehold.co/600x400/7c2d12/fef2f2?text=Career+Portal' },
+                    { title: 'Analitik Media Sosial Kampus', desc: 'Dashboard visual untuk mengukur engagement, unggahan, dan tren kegiatan promosi kampus.', link: 'https://github.com/demo/campus-social-analytics', thumb: 'https://placehold.co/600x400/3b0764/e9d5ff?text=Campus+Analytics' }
+                ]
+            },
+            {
+                category: 'Karya Ilmiah / Penelitian',
+                items: [
+                    { title: 'Prediksi Kinerja Akademik Mahasiswa', desc: 'Penelitian kuantitatif tentang faktor prediktif keberhasilan akademik menggunakan data performa mahasiswa.', link: 'https://docs.google.com/document/d/demo1', thumb: 'https://placehold.co/600x400/0f172a/e2e8f0?text=Academic+Prediction' },
+                    { title: 'Analisis Sentimen Media Sosial', desc: 'Kajian sentimen terhadap isu kampus dan kebijakan akademik menggunakan pendekatan text mining.', link: 'https://docs.google.com/document/d/demo2', thumb: 'https://placehold.co/600x400/1e293b/f8fafc?text=Sentiment+Analysis' },
+                    { title: 'Model Klasifikasi Penyakit Kulit', desc: 'Penelitian penerapan machine learning untuk membedakan beberapa jenis penyakit kulit berbasis citra.', link: 'https://docs.google.com/document/d/demo3', thumb: 'https://placehold.co/600x400/334155/fef3c7?text=Skin+Classifier' },
+                    { title: 'Evaluasi Keamanan Jaringan Wi-Fi Kampus', desc: 'Kajian keamanan dan ancaman pada jaringan wireless di lingkungan kampus berbasis simulasi dan pengujian.', link: 'https://docs.google.com/document/d/demo4', thumb: 'https://placehold.co/600x400/0f766e/ccfbf1?text=Network+Security' },
+                    { title: 'Perbandingan Algoritma Klasifikasi', desc: 'Studi komparatif Naive Bayes, Random Forest, dan SVM untuk klasifikasi data pendidikan.', link: 'https://docs.google.com/document/d/demo5', thumb: 'https://placehold.co/600x400/14532d/ecfdf5?text=ML+Comparison' },
+                    { title: 'Deteksi Deepfake pada Video Sederhana', desc: 'Penelitian pendahuluan dalam analisis artefak visual untuk pendekatan deteksi manipulasi media.', link: 'https://docs.google.com/document/d/demo6', thumb: 'https://placehold.co/600x400/1d4ed8/dbeafe?text=Deepfake+Study' },
+                    { title: 'Optimasi Algoritma Routing Smart City', desc: 'Kajian komputer dan transportasi untuk optimasi rute berbasis data lalu lintas kota.', link: 'https://docs.google.com/document/d/demo7', thumb: 'https://placehold.co/600x400/1f2937/e0f2fe?text=Routing+Optimization' },
+                    { title: 'Analisis Pengaruh Kualitas UI terhadap UX', desc: 'Riset eksperimen pada mahasiswa untuk menilai dampak desain antarmuka terhadap tingkat kepuasan.', link: 'https://docs.google.com/document/d/demo8', thumb: 'https://placehold.co/600x400/7c3aed/e9d5ff?text=UX+Research' },
+                    { title: 'Sistem Prediksi Stok Bahan Produksi', desc: 'Penelitian simulasi persediaan berbasis data histori permintaan dan pola musiman.', link: 'https://docs.google.com/document/d/demo9', thumb: 'https://placehold.co/600x400/1d4ed8/e0f2fe?text=Demand+Forecast' },
+                    { title: 'Pemantauan Aktivitas Kecanduan Media Digital', desc: 'Kajian campuran data survei dan analisis pola penggunaan perangkat digital mahasiswa.', link: 'https://docs.google.com/document/d/demo10', thumb: 'https://placehold.co/600x400/4c1d95/f3e8ff?text=Digital+Behavior' }
+                ]
+            },
+            {
+                category: 'Hardware / IoT',
+                items: [
+                    { title: 'Smart Campus IoT Monitor Suhu & Kehadiran', desc: 'Sensor ESP32 untuk memantau suhu, keberadaan ruangan, dan data lingkungan laboratorium secara real-time.', link: 'https://github.com/demo/smart-campus-iot', thumb: 'https://placehold.co/600x400/521422/facc15?text=IoT+Campus' },
+                    { title: 'Smart Water Tank Controller', desc: 'Sistem kontrol ketinggian air otomatis berbasis sensor ultrasonik dan relay.', link: 'https://github.com/demo/water-tank-iot', thumb: 'https://placehold.co/600x400/164e63/ccfbf1?text=Water+Tank' },
+                    { title: 'Traffic Light Monitoring Node', desc: 'Sistem pemantauan lampu lalu lintas dan konsumsi daya berbasis modul IoT.', link: 'https://github.com/demo/traffic-iot', thumb: 'https://placehold.co/600x400/3f3f46/f5f5f5?text=Traffic+Monitor' },
+                    { title: 'Portable Air Quality Meter', desc: 'Pengukur kualitas udara portabel untuk ruangan kelas menggunakan MQ-135 dan sensor suhu.', link: 'https://github.com/demo/air-quality-meter', thumb: 'https://placehold.co/600x400/14532d/ecfdf5?text=Air+Quality' },
+                    { title: 'Smart Trash Bin Management', desc: 'Tong sampah pintar dengan indikator kapasitas dan notifikasi pengelolaan limbah.', link: 'https://github.com/demo/smart-trash', thumb: 'https://placehold.co/600x400/2e1065/e9d5ff?text=Smart+Trash' },
+                    { title: 'Greenhouse Environment Monitor', desc: 'Sistem otomatis untuk memantau kelembapan, suhu, dan pencahayaan di rumah kaca mini.', link: 'https://github.com/demo/greenhouse-iot', thumb: 'https://placehold.co/600x400/004d40/ccfbf1?text=Greenhouse' },
+                    { title: 'Smart Parking Detector', desc: 'Prototipe sensor parkir otomatis untuk menghitung slot kosong via indikator LED dan dashboard web.', link: 'https://github.com/demo/smart-parking', thumb: 'https://placehold.co/600x400/1f2937/e2e8f0?text=Parking+Sensor' },
+                    { title: 'Temperature Controller for Server Room', desc: 'Perangkat kontrol suhu dan kipas otomatis untuk ruang server mini berbasis mikrokontroler.', link: 'https://github.com/demo/server-room-controller', thumb: 'https://placehold.co/600x400/0f172a/f8fafc?text=Server+Room' },
+                    { title: 'Flood Early Warning Device', desc: 'Perangkat deteksi banjir berbasis sensor water level dan integrasi notifikasi SMS/WA.', link: 'https://github.com/demo/flood-warning', thumb: 'https://placehold.co/600x400/0f766e/ccfbf1?text=Flood+Warning' },
+                    { title: 'Smart Irrigation System', desc: 'Sistem irigasi pintar yang mengatur penyiraman tanaman otomatis sesuai kelembapan tanah.', link: 'https://github.com/demo/smart-irrigation', thumb: 'https://placehold.co/600x400/365314/ecfccb?text=Smart+Irrigation' }
+                ]
+            },
+            {
+                category: 'Desain UI/UX',
+                items: [
+                    { title: 'Redesign UI/UX Portal Akademik FIKOM', desc: 'Eksplorasi antarmuka portal akademik dengan pendekatan navigasi yang lebih ramah dan modern.', link: 'https://figma.com/demo/portal-fikom', thumb: 'https://placehold.co/600x400/8a2337/ffffff?text=UI/UX+Portal' },
+                    { title: 'Mobile App for Student Services', desc: 'Perancangan aplikasi layanan mahasiswa untuk jadwal, absensi, dan pengaduan berbasis mobile-first.', link: 'https://figma.com/demo/student-services-mobile', thumb: 'https://placehold.co/600x400/6b1d2f/fef3c7?text=Student+App' },
+                    { title: 'Dashboard Admin Fakultas', desc: 'UI dashboard untuk admin fakultas memantau data mahasiswa, jadwal, dan kegiatan akademik.', link: 'https://figma.com/demo/faculty-dashboard', thumb: 'https://placehold.co/600x400/9a5b2e/fff7ed?text=Admin+Dashboard' },
+                    { title: 'Aplikasi Peminjaman Aset', desc: 'Desain antarmuka aplikasi pinjam-meminjam alat dan ruangan di lingkungan kampus.', link: 'https://figma.com/demo/asset-loan', thumb: 'https://placehold.co/600x400/5b21b6/f3e8ff?text=Asset+Loan' },
+                    { title: 'Concept Design Internship Portal', desc: 'Konsep portal magang yang memudahkan pencarian, kirim lamaran, dan monitoring status lamaran.', link: 'https://figma.com/demo/internship-portal', thumb: 'https://placehold.co/600x400/1d4ed8/dbeafe?text=Internship+Portal' },
+                    { title: 'Sistem Event Kampus UX Redesign', desc: 'Redesign halaman event, pendaftaran, dan agenda kampus dengan visual yang lebih inklusif.', link: 'https://figma.com/demo/event-portal', thumb: 'https://placehold.co/600x400/374151/e5e7eb?text=Campus+Event' },
+                    { title: 'B2B Research Platform Mockup', desc: 'Mockup platform riset kolaborasi dan publikasi ilmiah antar mahasiswa dan dosen.', link: 'https://figma.com/demo/research-platform', thumb: 'https://placehold.co/600x400/7c2d12/fed7aa?text=Research+Platform' },
+                    { title: 'UX Audit e-Katalog Kampus', desc: 'Audit heuristic dan redesign e-katalog perlengkapan kebutuhan kampus mahasiswa.', link: 'https://figma.com/demo/catalog-ux', thumb: 'https://placehold.co/600x400/0f766e/ccfbf1?text=Catalog+UX' },
+                    { title: 'Design System for FIKOM Apps', desc: 'Penyusunan desain sistem komponen untuk konsistensi antarmuka seluruh aplikasi kampus.', link: 'https://figma.com/demo/design-system', thumb: 'https://placehold.co/600x400/4c1d95/f3e8ff?text=Design+System' },
+                    { title: 'Landing Page Startup Mahasiswa', desc: 'Landing page untuk startup digital mahasiswa dengan storytelling produk dan kebutuhan user.', link: 'https://figma.com/demo/startup-landing', thumb: 'https://placehold.co/600x400/0f172a/e2e8f0?text=Startup+Landing' }
+                ]
+            },
+            {
+                category: 'Multimedia / Video',
+                items: [
+                    { title: 'Motion Graphic Kampus Digital', desc: 'Video promosi kampus dengan gaya motion graphic yang modern dan informatif.', link: 'https://youtube.com/demo/campus-motion-graphic', thumb: 'https://placehold.co/600x400/ca8a04/fef3c7?text=Motion+Graphic' },
+                    { title: 'Video Dokumenter Prodi Informatika', desc: 'Dokumenter singkat tentang aspirasi, kerja praktik, dan aktivitas mahasiswa teknik informatika.', link: 'https://youtube.com/demo/informatika-docu', thumb: 'https://placehold.co/600x400/f59e0b/fff7ed?text=Documentary' },
+                    { title: 'Animasi Tutorial HTML CSS', desc: 'Video pembelajaran singkat tentang dasar HTML, CSS, dan prinsip desain web responsif.', link: 'https://youtube.com/demo/html-css-tutorial', thumb: 'https://placehold.co/600x400/7c2d12/fef2f2?text=Tutorial+Video' },
+                    { title: 'Short Video Promosi Startup', desc: 'Video promosi produk digital mahasiswa yang dirancang untuk media sosial platform 15 detik.', link: 'https://youtube.com/demo/startup-video', thumb: 'https://placehold.co/600x400/1d4ed8/dbeafe?text=Startup+Promo' },
+                    { title: 'Video Company Profile Kelompok', desc: 'Profil perusahaan mahasiswa dengan narasi, proses kerja, dan hasil inovasi digital.', link: 'https://youtube.com/demo/company-profile', thumb: 'https://placehold.co/600x400/0f766e/ccfbf1?text=Company+Profile' },
+                    { title: 'Motion Poster Festival Inovasi', desc: 'Motion poster event kampus yang menonjolkan tema inovasi dan kolaborasi masyarakat.', link: 'https://youtube.com/demo/festival-poster', thumb: 'https://placehold.co/600x400/7a2a2a/fef2f2?text=Festival+Poster' },
+                    { title: 'Tutorial AI Basic for Students', desc: 'Video edukasi berbasis visual tentang AI, data, dan aplikasi dalam kehidupan sehari-hari.', link: 'https://youtube.com/demo/ai-basic-video', thumb: 'https://placehold.co/600x400/312e81/e0e7ff?text=AI+Tutorial' },
+                    { title: 'Video Branding Produk Mahasiswa', desc: 'Reels branding produk digital baru dengan pendekatan storytelling dan aset visual konsisten.', link: 'https://youtube.com/demo/branding-reels', thumb: 'https://placehold.co/600x400/1f2937/f3f4f6?text=Branding' },
+                    { title: 'Stop Motion Campaign Eco Campus', desc: 'Kampanye lingkungan kampus menggunakan stop motion sederhana dan alur penceritaan kuat.', link: 'https://youtube.com/demo/eco-campus', thumb: 'https://placehold.co/600x400/065f46/ecfdf5?text=Eco+Campus' },
+                    { title: 'Video Laporan Proyek Sistem Informasi', desc: 'Video presentasi proyek kelompok yang menjelaskan kebutuhan, fitur, dan hasil implementasi.', link: 'https://youtube.com/demo/project-presentation', thumb: 'https://placehold.co/600x400/7c3aed/e9d5ff?text=Project+Video' }
+                ]
+            },
+            {
+                category: 'Lainnya',
+                items: [
+                    { title: 'Katalog Produk Kreatif Mahasiswa', desc: 'Katalog digital seni dan produk kreatif mahasiswa dengan pendekatan katalog visual modern.', link: 'https://github.com/demo/student-catalog', thumb: 'https://placehold.co/600x400/3b0764/e9d5ff?text=Catalog' },
+                    { title: 'Portfolio Mahasiswa Desain Komunikasi', desc: 'Portofolio karya visual, poster, dan brand material mahasiswa dengan style konsisten.', link: 'https://portfolio.demo/portfolio1', thumb: 'https://placehold.co/600x400/854d0e/fef3c7?text=Portfolio' },
+                    { title: 'Makalah Etika AI di Kampus', desc: 'Karya ilmiah populer tentang penggunaan AI secara bertanggung jawab dan etis di lingkungan kampus.', link: 'https://docs.google.com/document/d/demo11', thumb: 'https://placehold.co/600x400/7c2d12/fef2f2?text=AI+Ethics' },
+                    { title: 'Prototype Digital Entrepreneurship', desc: 'Prototipe usaha digital berbasis platform edukasi dan layanan komunitas mahasiswa.', link: 'https://github.com/demo/entrepreneurship-prototype', thumb: 'https://placehold.co/600x400/0f766e/ccfbf1?text=Entrepreneurship' },
+                    { title: 'Sistem Arsip Digital Mahasiswa', desc: 'Repositori arsip tugas, karya, dan dokumen digital yang siap digunakan untuk kebutuhan studi.', link: 'https://github.com/demo/archive-digital', thumb: 'https://placehold.co/600x400/1f2937/e2e8f0?text=Archive+System' },
+                    { title: 'Kampanye Sosial Digital', desc: 'Proyek sosial berbasis media digital untuk edukasi isu lingkungan dan kesehatan mahasiswa.', link: 'https://github.com/demo/social-campaign', thumb: 'https://placehold.co/600x400/14532d/ecfdf5?text=Social+Campaign' },
+                    { title: 'Poster Event Inovasi Pertanian', desc: 'Seri poster event yang mengangkat tema teknologi dan pertanian masa depan.', link: 'https://portfolio.demo/poster-event', thumb: 'https://placehold.co/600x400/7f1d1d/fef2f2?text=Poster+Event' },
+                    { title: 'Micro-Project Learning Analytics', desc: 'Analisis mini proyek pembelajaran yang mengeksplorasi pola keterlibatan mahasiswa terhadap platform e-learning.', link: 'https://github.com/demo/learning-analytics', thumb: 'https://placehold.co/600x400/1d4ed8/e0f2fe?text=Learning+Analytics' },
+                    { title: 'Open Source Utility Tools', desc: 'Serangkaian tool sederhana dan open source yang membantu mahasiswa menyelesaikan tugas administrative.', link: 'https://github.com/demo/open-utility-tools', thumb: 'https://placehold.co/600x400/7c3aed/e9d5ff?text=Open+Tools' },
+                    { title: 'Academic Podcast Audio Series', desc: 'Podcast singkat mengenai teknologi, edukasi, dan proses kreatif mahasiswa dalam bidang digital.', link: 'https://youtube.com/demo/academic-podcast', thumb: 'https://placehold.co/600x400/0f172a/f8fafc?text=Podcast' }
+                ]
+            }
+        ];
+
+        const demoWorkCatalog = [
+            {
+                category: 'Software',
+                items: [
+                    { title: 'Sistem Pakar Diagnosis Penyakit Tanaman', desc: 'Aplikasi web yang membantu mengenali penyakit tanaman berdasarkan gejala dan memberikan rekomendasi penanganan menggunakan basis pengetahuan pakar.' },
+                    { title: 'Sistem Informasi Manajemen Perpustakaan', desc: 'Sistem untuk mengelola katalog buku, peminjaman, pengembalian, dan riwayat anggota perpustakaan secara terintegrasi.' },
+                    { title: 'Aplikasi Manajemen Keuangan Mahasiswa', desc: 'Aplikasi pencatatan pemasukan dan pengeluaran dengan pengelompokan anggaran serta ringkasan kondisi keuangan bulanan.' },
+                    { title: 'Sistem Informasi Akademik Kampus', desc: 'Portal akademik untuk melihat jadwal, KRS, nilai, dan pengumuman perkuliahan dalam satu antarmuka.' },
+                    { title: 'Aplikasi Pemesanan Makanan Berbasis Web', desc: 'Aplikasi pemesanan menu yang menyediakan katalog makanan, keranjang belanja, dan pemantauan status pesanan.' },
+                    { title: 'Sistem Manajemen Inventaris Barang', desc: 'Sistem untuk mencatat aset, lokasi penyimpanan, perubahan stok, dan riwayat pemeliharaan barang.' },
+                    { title: 'Aplikasi Absensi Mahasiswa Berbasis QR Code', desc: 'Aplikasi absensi perkuliahan yang menggunakan QR Code untuk mencatat kehadiran dan menyajikan rekap kelas.' },
+                    { title: 'Sistem Informasi Pengaduan Fasilitas Kampus', desc: 'Layanan pelaporan fasilitas kampus yang memungkinkan pengguna mengirim aduan dan memantau tindak lanjutnya.' },
+                    { title: 'Aplikasi Pengelolaan Jadwal Kuliah', desc: 'Aplikasi untuk menyusun dan melihat jadwal kuliah, ruang, serta pengingat perubahan jadwal.' },
+                    { title: 'Sistem Rekomendasi Beasiswa Mahasiswa', desc: 'Sistem yang mencocokkan profil dan kriteria mahasiswa dengan persyaratan beasiswa yang tersedia.' }
+                ]
+            },
+            {
+                category: 'Karya Ilmiah / Penelitian',
+                items: [
+                    { title: 'Analisis Pengaruh Media Sosial terhadap Prestasi Akademik', desc: 'Penelitian mengenai hubungan pola penggunaan media sosial dengan capaian akademik mahasiswa melalui survei dan analisis data.' },
+                    { title: 'Implementasi Algoritma Naive Bayes untuk Klasifikasi Data', desc: 'Studi penerapan Naive Bayes untuk mengklasifikasikan data, termasuk pengujian hasil dan evaluasi performa model.' },
+                    { title: 'Analisis Keamanan Jaringan pada Lingkungan Kampus', desc: 'Kajian risiko dan praktik keamanan jaringan kampus melalui pemetaan aset, identifikasi ancaman, dan rekomendasi mitigasi.' },
+                    { title: 'Penerapan Machine Learning untuk Prediksi Kelulusan Mahasiswa', desc: 'Penelitian pemanfaatan machine learning untuk mengidentifikasi faktor dan pola yang berkaitan dengan kelulusan mahasiswa.' },
+                    { title: 'Analisis Kepuasan Pengguna terhadap Sistem Informasi Akademik', desc: 'Evaluasi kepuasan pengguna terhadap sistem akademik berdasarkan pengalaman mahasiswa dan indikator kualitas layanan.' },
+                    { title: 'Perbandingan Algoritma Sorting dalam Pengolahan Data', desc: 'Eksperimen perbandingan waktu dan penggunaan sumber daya beberapa algoritma sorting pada variasi ukuran data.' },
+                    { title: 'Analisis Penerapan Teknologi Cloud Computing', desc: 'Kajian manfaat, tantangan, dan pertimbangan penerapan layanan cloud untuk kebutuhan sistem informasi organisasi.' },
+                    { title: 'Penerapan Data Mining untuk Analisis Pola Belajar', desc: 'Penelitian penggunaan teknik data mining untuk menemukan pola aktivitas belajar dan interaksi pada platform pembelajaran.' },
+                    { title: 'Studi Penggunaan Artificial Intelligence dalam Pendidikan', desc: 'Studi tentang pemanfaatan kecerdasan buatan dalam kegiatan pendidikan beserta peluang, batasan, dan pertimbangan etikanya.' },
+                    { title: 'Analisis Usability pada Aplikasi Pembelajaran Digital', desc: 'Evaluasi kemudahan penggunaan aplikasi pembelajaran melalui skenario tugas, umpan balik pengguna, dan analisis usability.' }
+                ]
+            },
+            {
+                category: 'Desain UI/UX',
+                items: [
+                    { title: 'Desain UI/UX Aplikasi E-Learning Kampus', desc: 'Rancangan alur belajar, kelas digital, materi, tugas, dan kemajuan pembelajaran untuk aplikasi e-learning kampus.' },
+                    { title: 'Desain Aplikasi Mobile Banking', desc: 'Eksplorasi antarmuka mobile banking yang mengutamakan kejelasan transaksi, navigasi, dan keterbacaan informasi.' },
+                    { title: 'Desain Dashboard Sistem Akademik', desc: 'Dashboard akademik yang merangkum jadwal, nilai, pengumuman, dan aktivitas penting mahasiswa.' },
+                    { title: 'Desain Aplikasi Pemesanan Tiket', desc: 'Rancangan alur pencarian acara, pemilihan tiket, pembayaran, dan akses tiket digital.' },
+                    { title: 'Desain Website Perpustakaan Digital', desc: 'Desain website untuk menelusuri koleksi digital, menemukan rekomendasi, dan mengakses informasi buku.' },
+                    { title: 'Desain Aplikasi Kesehatan Digital', desc: 'Konsep aplikasi kesehatan untuk mengelola jadwal konsultasi, catatan kebiasaan, dan informasi kesehatan pengguna.' },
+                    { title: 'Desain UI Aplikasi Marketplace', desc: 'Rancangan antarmuka marketplace untuk eksplorasi produk, pencarian, keranjang belanja, dan pengelolaan pesanan.' },
+                    { title: 'Desain Dashboard Monitoring Mahasiswa', desc: 'Dashboard visual untuk memantau kehadiran, capaian akademik, dan perkembangan kegiatan mahasiswa.' },
+                    { title: 'Desain Aplikasi Manajemen Tugas', desc: 'Aplikasi pengelolaan tugas dengan daftar pekerjaan, tenggat waktu, pengingat, dan indikator progres.' },
+                    { title: 'Desain Website Portofolio Kreatif', desc: 'Website portofolio yang menampilkan profil kreator, galeri karya, kategori, dan informasi kontak secara terstruktur.' }
+                ]
+            },
+            {
+                category: 'Multimedia / Video',
+                items: [
+                    { title: 'Video Profil Fakultas Ilmu Komputer', desc: 'Video pengenalan fakultas yang menampilkan lingkungan belajar, program studi, fasilitas, dan kegiatan mahasiswa.' },
+                    { title: 'Animasi Edukasi Keamanan Digital', desc: 'Animasi edukatif mengenai kebiasaan aman berinternet, perlindungan akun, dan kewaspadaan terhadap penipuan digital.' },
+                    { title: 'Video Dokumenter Kegiatan Kampus', desc: 'Dokumenter kegiatan kampus yang merangkum proses, suasana, dan pengalaman para peserta.' },
+                    { title: 'Motion Graphic Pengenalan Artificial Intelligence', desc: 'Motion graphic yang menjelaskan konsep dasar kecerdasan buatan dan contoh penerapannya dengan visual informatif.' },
+                    { title: 'Video Promosi Produk Digital Mahasiswa', desc: 'Video promosi yang memperkenalkan manfaat, fitur utama, dan sasaran pengguna produk digital mahasiswa.' },
+                    { title: 'Animasi 3D Lingkungan Kampus', desc: 'Visualisasi tiga dimensi lingkungan kampus untuk menampilkan area, fasilitas, dan suasana ruang belajar.' },
+                    { title: 'Video Tutorial Pemrograman Dasar', desc: 'Tutorial audiovisual yang membahas konsep pemrograman dasar melalui contoh langkah demi langkah.' },
+                    { title: 'Film Pendek Bertema Teknologi', desc: 'Film pendek fiksi yang mengangkat dampak teknologi terhadap kehidupan dan interaksi sehari-hari.' },
+                    { title: 'Infografis Interaktif Literasi Digital', desc: 'Infografis interaktif yang menyajikan prinsip literasi digital melalui visual, ringkasan informasi, dan elemen navigasi.' },
+                    { title: 'Video Kampanye Bijak Bermedia Sosial', desc: 'Video kampanye yang mendorong perilaku bertanggung jawab, kritis, dan santun saat menggunakan media sosial.' }
+                ]
+            },
+            {
+                category: 'Hardware / IoT',
+                items: [
+                    { title: 'IoT Smart Campus Monitoring Suhu dan Kehadiran', desc: 'Prototipe IoT untuk memantau suhu ruangan dan status kehadiran dengan sensor serta dashboard pemantauan.' },
+                    { title: 'Sistem Penyiraman Tanaman Otomatis', desc: 'Perangkat penyiraman yang membaca kelembapan tanah dan mengaktifkan pompa sesuai ambang kebutuhan tanaman.' },
+                    { title: 'Smart Home Berbasis ESP32', desc: 'Prototipe kendali perangkat rumah berbasis ESP32 dengan pemantauan dan kontrol melalui antarmuka digital.' },
+                    { title: 'Sistem Monitoring Kualitas Udara', desc: 'Sistem sensor untuk mengukur indikator kualitas udara dan menampilkan pembacaan pada dashboard.' },
+                    { title: 'Tempat Sampah Pintar Berbasis Sensor', desc: 'Tempat sampah dengan sensor untuk mendeteksi kapasitas dan memberi indikasi saat perlu dikosongkan.' },
+                    { title: 'Sistem Pendeteksi Kebocoran Air', desc: 'Perangkat pendeteksi kebocoran yang membaca sensor air dan memberikan peringatan saat terdeteksi rembesan.' },
+                    { title: 'Smart Parking Berbasis IoT', desc: 'Sistem pemantauan slot parkir menggunakan sensor dan indikator ketersediaan yang dapat dilihat secara digital.' },
+                    { title: 'Sistem Monitoring Ketinggian Air', desc: 'Perangkat untuk mengukur ketinggian air secara berkala dan memberi peringatan ketika melewati ambang batas.' },
+                    { title: 'Alat Pendeteksi Kebakaran Otomatis', desc: 'Prototipe sensor asap dan suhu yang memberikan peringatan dini saat terdeteksi indikasi kebakaran.' },
+                    { title: 'Sistem Lampu Otomatis Berbasis Sensor Gerak', desc: 'Rangkaian lampu otomatis yang mengaktifkan pencahayaan saat sensor mendeteksi gerakan di area tertentu.' }
+                ]
+            },
+            {
+                category: 'Lainnya',
+                items: [
+                    { title: 'Digital Branding Produk UMKM', desc: 'Paket konsep branding digital untuk UMKM yang mencakup identitas, pesan produk, dan aset promosi daring.' },
+                    { title: 'Desain Identitas Visual Organisasi Mahasiswa', desc: 'Rancangan identitas visual organisasi mahasiswa yang mencakup logo, warna, tipografi, dan panduan penerapan.' },
+                    { title: 'E-Book Panduan Literasi Digital', desc: 'E-book edukatif yang menyajikan panduan literasi digital, evaluasi informasi, dan keamanan saat beraktivitas daring.' },
+                    { title: 'Modul Pembelajaran Teknologi Informasi', desc: 'Modul belajar terstruktur untuk memperkenalkan konsep dan keterampilan dasar teknologi informasi.' },
+                    { title: 'Infografis Sejarah Perkembangan Komputer', desc: 'Infografis linimasa yang merangkum tonggak perkembangan komputer dan perubahan teknologi dari masa ke masa.' },
+                    { title: 'Konsep Inovasi Layanan Digital Kampus', desc: 'Konsep layanan digital untuk meningkatkan akses, kecepatan, dan kemudahan layanan bagi komunitas kampus.' },
+                    { title: 'Dokumentasi Proyek Pengabdian Masyarakat', desc: 'Dokumentasi kegiatan pengabdian yang merangkum kebutuhan mitra, proses pelaksanaan, dan hasil kegiatan.' },
+                    { title: 'Desain Poster Edukasi Keamanan Siber', desc: 'Poster edukasi mengenai praktik keamanan siber dasar seperti perlindungan kata sandi dan kewaspadaan terhadap tautan.' },
+                    { title: 'Portofolio Karya Kreatif Mahasiswa', desc: 'Kumpulan karya kreatif mahasiswa yang disusun sebagai portofolio dengan profil, kategori, dan deskripsi karya.' },
+                    { title: 'Proposal Inovasi Teknologi untuk Lingkungan Kampus', desc: 'Proposal gagasan teknologi yang membahas masalah lingkungan kampus, solusi yang diusulkan, serta rencana penerapannya.' }
+                ]
+            }
+        ];
+
+        const demoCreatorProfiles = [
+            { name: 'Albas Sitinja', npm: '250840001', prodi: 'Teknik Informatika', email: 'aulia.rahmadani@demo.unika.ac.id', phone: '+62 812-3456-1001', whatsapp: '+62 812-3456-1001', linkedin: 'https://www.linkedin.com/in/aulia-rahmadani', github: 'https://github.com/aulia-rahmadani', portfolio: 'https://aulia-rahmadani.studio', bio: 'Mahasiswa aktif yang fokus pada pengembangan aplikasi web dan pengalaman pengguna modern.', avatar: 'https://placehold.co/200x200/6b1d2f/facc15?text=AR' },
+            { name: 'Bistar Oloan', npm: '250840002', prodi: 'Sistem Informasi', email: 'bintang.saputra@demo.unika.ac.id', phone: '+62 813-2456-1002', whatsapp: '+62 813-2456-1002', linkedin: 'https://www.linkedin.com/in/bintang-saputra', github: 'https://github.com/bintang-saputra', portfolio: 'https://bintang-saputra.id', bio: 'Menjaga keseimbangan analisis data dan desain solusi digital yang aplikatif di lingkungan kampus.', avatar: 'https://placehold.co/200x200/7c2d12/fef3c7?text=BS' },
+            { name: 'James Siregar', npm: '250840003', prodi: 'Sains Data', email: 'citra.lestari@demo.unika.ac.id', phone: '+62 821-3456-1003', whatsapp: '+62 821-3456-1003', linkedin: 'https://www.linkedin.com/in/citra-lestari', github: 'https://github.com/citra-lestari', portfolio: 'https://citra-lestari.design', bio: 'Menyukai eksekusi data science dan visual storytelling untuk mendorong keputusan yang lebih bijak.', avatar: 'https://placehold.co/200x200/1d4ed8/dbeafe?text=CL' },
+            { name: 'Samuel Do', npm: '250840004', prodi: 'Teknik Informatika', email: 'dimas.pratama@demo.unika.ac.id', phone: '+62 812-4567-1004', whatsapp: '+62 812-4567-1004', linkedin: 'https://www.linkedin.com/in/dimas-pratama', github: 'https://github.com/dimas-pratama', portfolio: 'https://dimaspratama.dev', bio: 'Membangun sistem tangguh dengan pendekatan engineering yang terstruktur dan dokumentasi rapi.', avatar: 'https://placehold.co/200x200/1f2937/e2e8f0?text=DP' },
+            { name: 'Ella Novita', npm: '250840005', prodi: 'Sistem Informasi', email: 'ella.novita@demo.unika.ac.id', phone: '+62 821-5678-1005', whatsapp: '+62 821-5678-1005', linkedin: 'https://www.linkedin.com/in/ella-novita', github: 'https://github.com/ella-novita', portfolio: 'https://ella-novita.com', bio: 'Berfokus pada antarmuka pengguna, sistem informasi, dan proses bisnis yang efektif untuk kebutuhan user.', avatar: 'https://placehold.co/200x200/7c3aed/e9d5ff?text=EN' },
+            { name: 'Fajar Rizky', npm: '250840006', prodi: 'Teknik Informatika', email: 'fajar.rizky@demo.unika.ac.id', phone: '+62 812-6789-1006', whatsapp: '+62 812-6789-1006', linkedin: 'https://www.linkedin.com/in/fajar-rizky', github: 'https://github.com/fajar-rizky', portfolio: 'https://fajar-rizky.tech', bio: 'Teknisi produk digital yang menekankan performa, skalabilitas, dan tooling yang efisien.', avatar: 'https://placehold.co/200x200/14532d/ecfdf5?text=FR' },
+            { name: 'Gita Elvina', npm: '250840007', prodi: 'Sains Data', email: 'gita.elvina@demo.unika.ac.id', phone: '+62 813-7890-1007', whatsapp: '+62 813-7890-1007', linkedin: 'https://www.linkedin.com/in/gita-elvina', github: 'https://github.com/gita-elvina', portfolio: 'https://gitaelvina.ai', bio: 'Mencari pola, membangun insight, dan menyampaikan analitik yang dapat dijalankan dengan jelas.', avatar: 'https://placehold.co/200x200/0f766e/ccfbf1?text=GE' },
+            { name: 'Hafiz Ramadhan', npm: '250840008', prodi: 'Teknik Informatika', email: 'hafiz.ramadhan@demo.unika.ac.id', phone: '+62 821-8901-1008', whatsapp: '+62 821-8901-1008', linkedin: 'https://www.linkedin.com/in/hafiz-ramadhan', github: 'https://github.com/hafiz-ramadhan', portfolio: 'https://hafizramadhan.dev', bio: 'Menyukai solusi yang menggabungkan software engineering, prototyping, dan pembelajaran berbasis produk.', avatar: 'https://placehold.co/200x200/312e81/e0e7ff?text=HR' },
+            { name: 'Indah Permata', npm: '250840009', prodi: 'Sistem Informasi', email: 'indah.permata@demo.unika.ac.id', phone: '+62 812-9012-1009', whatsapp: '+62 812-9012-1009', linkedin: 'https://www.linkedin.com/in/indah-permata', github: 'https://github.com/indah-permata', portfolio: 'https://indahpermata.design', bio: 'Mendesain pengalaman pengguna yang berorientasi human-centered dan komunikatif.', avatar: 'https://placehold.co/200x200/7a2a2a/fef2f2?text=IP' },
+            { name: 'Johan Prawira', npm: '250840010', prodi: 'Sains Data', email: 'johan.prawira@demo.unika.ac.id', phone: '+62 813-0123-1010', whatsapp: '+62 813-0123-1010', linkedin: 'https://www.linkedin.com/in/johan-prawira', github: 'https://github.com/johan-prawira', portfolio: 'https://johanprawira.me', bio: 'Berfokus pada pengolahan data, analitik prediktif, dan integrasi sistem digital untuk kebutuhan bisnis.', avatar: 'https://placehold.co/200x200/3b0764/e9d5ff?text=JP' }
+        ];
+
+        function createProjectCover(category, title, index = 0) {
+            const themes = {
+                'Software': { start: '#2b1020', end: '#7c2638', accent: '#f5b544', art: '<rect x="790" y="215" width="290" height="340" rx="28" fill="#ffffff" fill-opacity=".12" stroke="#ffffff" stroke-opacity=".35" stroke-width="2"/><rect x="815" y="244" width="240" height="26" rx="13" fill="#ffffff" fill-opacity=".15"/><circle cx="835" cy="257" r="5" fill="#f5b544"/><circle cx="852" cy="257" r="5" fill="#fb7185"/><circle cx="869" cy="257" r="5" fill="#67e8f9"/><text x="822" y="358" fill="#f5b544" font-size="54" font-weight="800" font-family="Arial, sans-serif">&lt;/&gt;</text><path d="M825 397h195M825 430h150M825 463h175" stroke="#fff" stroke-opacity=".55" stroke-width="10" stroke-linecap="round"/>' },
+                'Karya Ilmiah / Penelitian': { start: '#102d3a', end: '#176a70', accent: '#f5d477', art: '<rect x="790" y="220" width="290" height="330" rx="28" fill="#ffffff" fill-opacity=".1" stroke="#ffffff" stroke-opacity=".35" stroke-width="2"/><path d="M835 488V420h38v68M900 488V365h38v123M965 488V315h38v173" fill="#f5d477" fill-opacity=".85"/><path d="m825 345 68-34 60 17 75-58" fill="none" stroke="#a7f3d0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="825" cy="345" r="8" fill="#fff"/><circle cx="893" cy="311" r="8" fill="#fff"/><circle cx="953" cy="328" r="8" fill="#fff"/><circle cx="1028" cy="270" r="8" fill="#fff"/>' },
+                'Desain UI/UX': { start: '#262052', end: '#7047a5', accent: '#f7c873', art: '<rect x="770" y="235" width="210" height="290" rx="30" fill="#ffffff" fill-opacity=".18" stroke="#ffffff" stroke-opacity=".5" stroke-width="3" transform="rotate(-8 875 380)"/><rect x="900" y="205" width="190" height="320" rx="28" fill="#ffffff" fill-opacity=".16" stroke="#ffffff" stroke-opacity=".65" stroke-width="3" transform="rotate(7 995 365)"/><rect x="815" y="294" width="125" height="16" rx="8" fill="#f7c873" transform="rotate(-8 875 302)"/><rect x="815" y="335" width="125" height="90" rx="18" fill="#ffffff" fill-opacity=".25" transform="rotate(-8 875 380)"/><circle cx="990" cy="300" r="34" fill="#f7c873"/><path d="M956 380h80M956 411h80M956 442h52" stroke="#fff" stroke-opacity=".8" stroke-width="10" stroke-linecap="round"/>' },
+                'Multimedia / Video': { start: '#4b1e36', end: '#b04d56', accent: '#ffd36e', art: '<circle cx="930" cy="380" r="155" fill="#ffffff" fill-opacity=".1" stroke="#ffffff" stroke-opacity=".35" stroke-width="3"/><circle cx="930" cy="380" r="112" fill="#ffd36e" fill-opacity=".95"/><path d="m900 320 100 60-100 60z" fill="#57213b"/><circle cx="1045" cy="270" r="16" fill="#fff" fill-opacity=".7"/><circle cx="820" cy="500" r="12" fill="#ffd36e"/><path d="M790 565h280" stroke="#fff" stroke-opacity=".25" stroke-width="4"/>' },
+                'Hardware / IoT': { start: '#123b3a', end: '#277a6c', accent: '#f4cf67', art: '<rect x="850" y="275" width="170" height="190" rx="26" fill="#f4cf67" fill-opacity=".95"/><rect x="885" y="310" width="100" height="120" rx="16" fill="#164b49"/><circle cx="915" cy="345" r="8" fill="#8ef0c2"/><circle cx="955" cy="345" r="8" fill="#8ef0c2"/><path d="M910 390h50M850 315h-42m42 45h-55m55 45h-42m212-90h42m-42 45h55m-55 45h42M885 275v-40m50 40v-55m50 55v-40m-100 225v40m50-40v55m50-55v40" stroke="#d6fff1" stroke-width="8" stroke-linecap="round"/><circle cx="795" cy="360" r="9" fill="#d6fff1"/><circle cx="1070" cy="360" r="9" fill="#d6fff1"/><circle cx="935" cy="205" r="9" fill="#d6fff1"/>' },
+                'Lainnya': { start: '#452f1b', end: '#9b6731', accent: '#f8d889', art: '<path d="M825 270h190l58 58v210H825z" fill="#fff" fill-opacity=".17" stroke="#fff" stroke-opacity=".45" stroke-width="3"/><path d="M1015 270v65h58" fill="#f8d889" fill-opacity=".95"/><path d="M865 380h160M865 420h135M865 460h150" stroke="#fff" stroke-opacity=".72" stroke-width="11" stroke-linecap="round"/><path d="m930 205 14 29 32 5-23 22 6 32-29-15-29 15 6-32-23-22 32-5z" fill="#f8d889"/>' }
+            };
+            const theme = themes[category] || themes['Lainnya'];
+            const escapedTitle = String(title).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[char]));
+            const words = escapedTitle.split(/\s+/);
+            const lines = [];
+            let line = '';
+            words.forEach(word => {
+                const candidate = line ? `${line} ${word}` : word;
+                if (candidate.length > 27 && line) {
+                    lines.push(line);
+                    line = word;
+                } else {
+                    line = candidate;
+                }
+            });
+            if (line) lines.push(line);
+            if (lines.length > 3) {
+                lines.length = 3;
+                lines[2] = `${lines[2].slice(0, 24)}…`;
+            }
+            const titleSvg = lines.map((text, lineIndex) =>
+                `<text x="88" y="${480 + lineIndex * 63}" fill="#ffffff" font-size="48" font-weight="800" font-family="Arial, sans-serif">${text}</text>`
+            ).join('');
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+                <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${theme.start}"/><stop offset="1" stop-color="${theme.end}"/></linearGradient><pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="#fff" stroke-opacity=".055"/></pattern></defs>
+                <rect width="1200" height="800" fill="url(#bg)"/><rect width="1200" height="800" fill="url(#grid)"/>
+                <circle cx="1120" cy="110" r="250" fill="${theme.accent}" fill-opacity=".12"/><circle cx="84" cy="750" r="190" fill="#fff" fill-opacity=".045"/>
+                <rect x="64" y="64" width="1072" height="672" rx="42" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2"/>
+                <text x="88" y="130" fill="${theme.accent}" font-size="23" letter-spacing="5" font-weight="800" font-family="Arial, sans-serif">KARYAKU  /  STUDENT SHOWCASE</text>
+                <rect x="88" y="164" width="10" height="64" rx="5" fill="${theme.accent}"/>
+                <text x="122" y="190" fill="#fff" fill-opacity=".83" font-size="24" font-weight="600" font-family="Arial, sans-serif">${category}</text>
+                <text x="88" y="418" fill="${theme.accent}" fill-opacity=".75" font-size="19" letter-spacing="4" font-weight="700" font-family="Arial, sans-serif">FEATURED PROJECT  /  ${String(index + 1).padStart(2, '0')}</text>
+                ${titleSvg}
+                <text x="88" y="680" fill="#fff" fill-opacity=".68" font-size="18" letter-spacing="3" font-weight="600" font-family="Arial, sans-serif">FAKULTAS ILMU KOMPUTER  •  UNIKA SANTO THOMAS</text>
+                ${theme.art}
+                <path d="M1110 640h16v16h-16z" fill="${theme.accent}"/><path d="M1080 640h16v16h-16z" fill="#fff" fill-opacity=".45"/>
+            </svg>`;
+            return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+        }
+
+        function buildDemoProject(group, item, index) {
+            const creator = demoCreatorProfiles[index % demoCreatorProfiles.length];
+            const likes = 24 + ((index * 17) % 128);
+            const views = 280 + ((index * 23) % 920);
+            const privacy = {
+                phone: index % 2 === 0,
+                whatsapp: true,
+                email: true,
+                linkedin: true,
+                github: true,
+                portfolio: index % 3 !== 0
+            };
+            return {
+                id: index + 1,
+                title: item.title,
+                category: group.category,
+                lecturer: 'Andy Paul Harianja, ST, M.Kom',
+                author: creator.name,
+                npm: creator.npm,
+                prodi: creator.prodi,
+                desc: item.desc,
+                artifactLink: `https://example.com/karyaku-demo/${encodeURIComponent(item.title.toLowerCase().replace(/[^a-z0-9]+/g, '-'))}`,
+                thumbnail: createProjectCover(group.category, item.title, index),
+                isDemo: true,
+                status: 'Disetujui',
+                rejectionReason: '',
+                submittedAt: `${String((index % 27) + 2).padStart(2, '0')} Nov 2026, ${String((index * 43) % 23 + 8).padStart(2, '0')}:${String((index * 17) % 59 + 10).padStart(2, '0')} WIB`,
+                likes,
+                views,
+                comments: [
+                    { author: 'Nadya Putri', text: 'Konten inovatif dan sangat relevan untuk kebutuhan akademik saat ini.' },
+                    { author: 'Rendy Hidayat', text: 'Desain dan dokumentasi proyeknya sangat rapi dan mudah dipahami.' }
+                ],
+                creator: {
+                    ...creator,
+                    bio: creator.bio,
+                    avatar: creator.avatar,
+                    institution: 'Fakultas Ilmu Komputer - Universitas Katolik Santo Thomas Medan'
+                },
+                contactPrivacy: privacy,
+                members: index % 3 === 0 ? [{ name: creator.name, npm: creator.npm, role: 'Project Lead', status: 'Diterima' }, { name: 'Rafael Sinaga', npm: '250840011', role: 'UI/UX Designer', status: 'Diterima' }] : []
+            };
+        }
+
+        function generateDemoProjects() {
+            const results = [];
+            demoWorkCatalog.forEach((group) => {
+                group.items.forEach((item) => {
+                    results.push(buildDemoProject(group, item, results.length));
+                });
+            });
+            return results;
+        }
+
+        function generateArdinosDemoProjects() {
+            const base = {
+                isDemo: true,
+                npm: '250840048',
+                author: 'Ardinos Aritonang',
+                prodi: 'Teknik Informatika',
+                lecturer: 'Andy Paul Harianja, ST, M.Kom',
+                creator: {
+                    name: 'Ardinos Aritonang',
+                    npm: '250840048',
+                    prodi: 'Teknik Informatika',
+                    faculty: 'Fakultas Ilmu Komputer',
+                    university: 'Universitas Katolik Santo Thomas Medan',
+                    email: 'ardinos.aritonang@student.unika.ac.id',
+                    avatar: 'https://placehold.co/200x200/6b1d2f/facc15?text=AA',
+                    bio: 'Mahasiswa Teknik Informatika yang berfokus pada pengembangan aplikasi, analisis sistem, dan pengalaman pengguna.'
+                },
+                contactPrivacy: { phone: false, whatsapp: true, email: true, linkedin: true, github: true, portfolio: true },
+                likes: 0,
+                views: 0,
+                comments: [],
+                rejectionReason: ''
+            };
+            const specs = [
+                { id: 9001, title: 'Sistem Inventaris Laboratorium FIKOM', category: 'Software', status: 'Disetujui', desc: 'Aplikasi web untuk pencatatan aset, peminjaman, dan pemantauan ketersediaan perangkat laboratorium.', index: 0, members: [] },
+                { id: 9002, title: 'Dashboard Monitoring Kehadiran Mahasiswa', category: 'Desain UI/UX', status: 'Disetujui', desc: 'Desain dashboard responsif untuk memvisualisasikan kehadiran, jadwal, dan aktivitas mahasiswa.', index: 1, members: [] },
+                { id: 9003, title: 'Analisis Sentimen Diskusi Akademik', category: 'Karya Ilmiah / Penelitian', status: 'Disetujui', desc: 'Penelitian text mining untuk mengelompokkan sentimen diskusi mahasiswa terhadap layanan akademik.', index: 2, members: [] },
+                { id: 9004, title: 'Prototype Smart Campus IoT', category: 'Hardware / IoT', status: 'Disetujui', desc: 'Prototipe pemantauan suhu dan status ruangan dengan ESP32 serta dashboard digital.', index: 3, members: [] },
+                { id: 9005, title: 'Redesign Portal Akademik FIKOM', category: 'Desain UI/UX', status: 'Ditolak', desc: 'Redesign portal akademik dengan alur layanan yang lebih jelas dan aksesibilitas yang lebih baik.', index: 4, members: [], reason: 'Dokumen rancangan alur pengguna dan bukti usability testing belum lengkap.' },
+                { id: 9006, title: 'Aplikasi Manajemen Tugas Kelompok', category: 'Software', status: 'Ditolak', desc: 'Aplikasi kolaboratif untuk pembagian tugas, tenggat waktu, dan rekam jejak progres kelompok.', index: 5, members: [], reason: 'Dokumentasi pengujian dan batasan hak akses anggota perlu dilengkapi.' },
+                { id: 9007, title: 'Video Literasi Keamanan Digital', category: 'Multimedia / Video', status: 'Menunggu Persetujuan', desc: 'Video edukasi mengenai kata sandi aman, phishing, dan perlindungan privasi digital.', index: 6, members: [] },
+                { id: 9008, title: 'Platform Kolaborasi Proyek Mahasiswa', category: 'Software', status: 'Menunggu Persetujuan', desc: 'Platform kelompok untuk koordinasi proyek, dokumen, peran anggota, dan persetujuan kontribusi.', index: 7, members: [
+                    { name: 'Ardinos Aritonang', npm: '250840048', role: 'Project Manager', status: 'Diterima' },
+                    { name: 'Marchell Agusto', npm: '250840050', role: 'Programmer / Developer', status: 'Diterima' },
+                    { name: 'Chaterine Simarmata', npm: '250840055', role: 'UI/UX Designer', status: 'Menunggu Konfirmasi' }
+                ] }
+            ];
+            return specs.map((spec, position) => {
+                const submitted = new Date(2026, 10, 2 + position, 9 + (position % 8), 10);
+                return {
+                    ...base,
+                    id: spec.id,
+                    title: spec.title,
+                    category: spec.category,
+                    desc: spec.desc,
+                    status: spec.status,
+                    rejectionReason: spec.reason || '',
+                    thumbnail: createProjectCover(spec.category, spec.title, spec.index),
+                    submittedAtISO: submitted.toISOString(),
+                    submittedAt: submitted.toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+                    artifactLink: spec.category === 'Desain UI/UX'
+                        ? 'https://figma.com/demo/karyaku'
+                        : spec.category === 'Hardware / IoT'
+                            ? 'https://example.com/karyaku-demo/smart-campus-iot'
+                            : 'https://github.com/demo/karyaku',
+                    members: spec.members,
+                    demoDocs: [
+                        {
+                            phase: '1. Perencanaan',
+                            title: `Proposal dan ruang lingkup ${spec.title}`,
+                            description: 'Dokumen simulasi berisi latar belakang, tujuan, batasan, kebutuhan pengguna, dan rencana tahapan pengerjaan.',
+                            href: 'dokumen-demo/karya-001/01-perencanaan.pdf',
+                            filename: '01-proposal-karyaku.pdf',
+                            sizeLabel: '78.2 KB'
+                        },
+                        {
+                            phase: '2. Analisis & Desain',
+                            title: 'Rancangan sistem dan evaluasi',
+                            description: 'Contoh dokumen berisi arsitektur, alur proses, rancangan antarmuka, serta strategi pengujian yang dapat dipelajari.',
+                            href: 'dokumen-demo/karya-001/02-analisis-desain.pdf',
+                            filename: '02-rancangan-karyaku.pdf',
+                            sizeLabel: '77.9 KB'
+                        },
+                        {
+                            phase: '3. Implementasi & Evaluasi',
+                            title: 'Implementasi dan laporan pengujian',
+                            description: 'Contoh laporan berisi hasil implementasi, skenario uji, temuan, revisi, dan rencana serah terima.',
+                            href: 'dokumen-demo/karya-001/03-implementasi-uji.pdf',
+                            filename: '03-evaluasi-karyaku.pdf',
+                            sizeLabel: '77.0 KB'
+                        }
+                    ],
+                    isArdinosSeed: true
+                };
+            });
+        }
+
+        const defaultProjects = [
+            ...generateDemoProjects(),
+            ...generateArdinosDemoProjects()
+        ];
+
+        function loadProjects() {
+            const storedValue = localStorage.getItem('karyaku_projects');
+            if (!storedValue) return defaultProjects;
+
+            let storedProjects;
+            try {
+                storedProjects = JSON.parse(storedValue);
+            } catch (error) {
+                console.error('Karyaku: data karya rusak, menggunakan data demo.', error);
+                try { localStorage.setItem('karyaku_projects', JSON.stringify(defaultProjects)); } catch (_) {}
+                return defaultProjects;
+            }
+            if (!Array.isArray(storedProjects)) {
+                console.error('Karyaku: karyaku_projects harus berupa daftar.');
+                try { localStorage.setItem('karyaku_projects', JSON.stringify(defaultProjects)); } catch (_) {}
+                return defaultProjects;
+            }
+
+            const legacySeedTitles = new Set([
+                'Sistem Pakar Diagnosa Penyakit Tanaman',
+                'Smart Campus IoT Monitor Suhu & Kehadiran',
+                'Redesign UI/UX Portal Akademik FIKOM'
+            ]);
+            const storedById = new Map(storedProjects.map(project => [project.id, project]));
+            const userProjects = storedProjects.filter(project =>
+                !project.isDemo && !legacySeedTitles.has(project.title)
+            );
+            const usedIds = new Set(defaultProjects.map(project => project.id));
+            let nextId = defaultProjects.length;
+
+            userProjects.forEach(project => {
+                if (!Number.isInteger(project.id) || usedIds.has(project.id)) {
+                    do {
+                        nextId += 1;
+                    } while (usedIds.has(nextId));
+                    project.id = nextId;
+                }
+                usedIds.add(project.id);
+                nextId = Math.max(nextId, project.id);
+                if (project.category === 'Hardware/IoT') project.category = 'Hardware / IoT';
+                if (project.category === 'Multimedia/Video') project.category = 'Multimedia / Video';
+                if (project.thumbnail && project.thumbnail.includes('text=Placeholder+')) {
+                    project.thumbnail = createProjectCover(project.category, project.title, project.id);
+                }
+            });
+
+            const migratedProjects = [
+                ...defaultProjects.map(defaultProject => {
+                    const storedProject = storedById.get(defaultProject.id);
+                    return storedProject ? { ...defaultProject, ...storedProject } : defaultProject;
+                }),
+                ...userProjects
+            ];
+            try {
+                localStorage.setItem('karyaku_projects', JSON.stringify(migratedProjects));
+            } catch (error) {
+                console.error('Karyaku: migrasi LocalStorage gagal.', error);
+            }
+            return migratedProjects;
+        }
+
+        // Load State from LocalStorage or Defaults
+        let state = {
+            currentView: 'auth',
+            authRole: 'student',
+            authMode: 'login',
+            user: {
+                name: 'Ardinos Aritonang',
+                npm: '250840048',
+                prodi: 'Teknik Informatika',
+                faculty: 'Fakultas Ilmu Komputer',
+                university: 'Universitas Katolik Santo Thomas Medan',
+                email: 'ardinos.aritonang@student.unika.ac.id',
+                phone: '+62 812-3456-7890',
+                whatsapp: '+62 812-3456-7890',
+                linkedin: 'https://www.linkedin.com/in/ardinos-aritonang',
+                github: 'https://github.com/ardinos-aritonang',
+                portfolio: 'https://ardinos-portofolio.demo',
+                role: 'student',
+                avatar: 'https://placehold.co/200x200/6b1d2f/facc15?text=AA',
+                contactPrivacy: {
+                    phone: false,
+                    whatsapp: true,
+                    email: true,
+                    linkedin: true,
+                    github: true,
+                    portfolio: true
+                }
+            },
+            selectedProject: null,
+            filterCategory: 'All',
+            searchQuery: '',
+            gallerySort: 'newest',
+            galleryLimit: 9,
+            projects: loadProjects(),
+            myWorkSearch: '',
+            myWorkStatus: 'Semua',
+            myWorkCategory: 'All',
+            myWorkType: 'Semua',
+            myWorkSort: 'newest',
+            activities: [],
+            preferences: {
+                emailNotifications: true,
+                publicDirectory: true,
+                reducedMotion: false
+            },
+            sopList: [
+                { step: 1, title: 'Registrasi & Autentikasi', desc: 'Mahasiswa mendaftar menggunakan NPM dan memilih program studi (Teknik Informatika, Sistem Informasi, Sains Data) di FIKOM Unika Santo Thomas.' },
+                { step: 2, title: 'Kelengkapan Profil', desc: 'Pastikan profil menampilkan identitas lengkap (Nama, NPM, Prodi, Email Kampus) untuk rekam jejak portofolio profesional.' },
+                { step: 3, title: 'Pilih Kategori & Unggah Karya', desc: 'Pilih kategori (Software, Karya Ilmiah / Penelitian, Desain UI/UX, Multimedia / Video, Hardware / IoT, atau Lainnya). Form akan beradaptasi secara dinamis.' },
+                { step: 4, title: 'Lampirkan Dokumen Pembukuan (PDF)', desc: 'Unggah dokumen laporan akhir proyek berformat PDF. Untuk kategori Software, Anda juga dapat melampirkan dokumen pendukung seperti SRS dan DDS.' },
+                { step: 5, title: 'Auto-Cover Generator', desc: 'Sistem secara otomatis menghasilkan halaman sampul (cover) resmi yang memuat logo Karyaku, identitas mahasiswa, dan institusi.' },
+                { step: 6, title: 'Kirim ke Antrean Admin', desc: 'Tekan tombol "Kirim Karya". Data akan masuk ke antrean admin fakultas dengan target pemeriksaan maksimal 24 jam.' },
+                { step: 7, title: 'Pemeriksaan oleh Admin', desc: 'Admin fakultas memeriksa kelengkapan dokumen. Admin dapat memberikan persetujuan (Approved) atau penolakan (Rejected) disertai catatan perbaikan.' },
+                { step: 8, title: 'Status Menunggu, Disetujui, atau Ditolak', desc: 'Mahasiswa dapat memantau status secara real-time di menu "Karya Saya" atau Dashboard.' },
+                { step: 9, title: 'Revisi Jika Ditolak', desc: 'Apabila karya ditolak, mahasiswa dapat membaca alasan penolakan dan segera memperbaikinya.' },
+                { step: 10, title: 'Penayangan di Galeri Publik', desc: 'Karya yang telah disetujui admin akan tampil secara otomatis di Galeri Pameran Publik Karyaku.' },
+                { step: 11, title: 'Perlindungan HKI (Read-Only Viewer)', desc: 'Dokumen laporan disajikan melalui pembaca PDF aman (Read-Only) untuk mencegah unduh source code mentah dan melindungi hak cipta.' },
+                { step: 12, title: 'Fitur Apresiasi (Like & Komentar)', desc: 'Pengunjung terautentikasi dapat memberikan dukungan berupa tombol Suka (Like) dan menuliskan tanggapan akademik.' },
+                { step: 13, title: 'Pusat Referensi Belajar', desc: 'Adik tingkat dan mahasiswa baru dapat memanfaatkan platform ini sebagai acuan tugas besar dan skripsi.' },
+                { step: 14, title: 'Tata Tertib Akademik', desc: 'Seluruh karya yang diunggah harus merupakan karya orisinal perkuliahan dan dapat dipertanggungjawabkan.' }
+            ]
+        };
+
+        function safeReadJSON(key, fallback) {
+            try {
+                const value = localStorage.getItem(key);
+                return value ? JSON.parse(value) : fallback;
+            } catch (error) {
+                console.error(`Karyaku: gagal membaca ${key}.`, error);
+                return fallback;
+            }
+        }
+
+        function getMyProjects() {
+            return state.projects.filter(project =>
+                project.npm === state.user.npm ||
+                (project.members || []).some(member =>
+                    member.npm === state.user.npm && member.status === 'Diterima'
+                )
+            );
+        }
+
+        function getOwnedProjects() {
+            return state.projects.filter(project => project.npm === state.user.npm);
+        }
+
+        function addActivity(message, type = 'info', npm = null) {
+            const activity = {
+                id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
+                npm: npm || state.user.npm,
+                message,
+                type,
+                timestamp: new Date().toISOString()
+            };
+            state.activities.unshift(activity);
+            state.activities = state.activities.slice(0, 30);
+            try {
+                localStorage.setItem('karyaku_activities', JSON.stringify(state.activities));
+            } catch (error) {
+                console.error('Karyaku: aktivitas tidak dapat disimpan.', error);
+            }
+        }
+
+        function formatActivityTime(timestamp) {
+            const date = new Date(timestamp);
+            if (Number.isNaN(date.getTime())) return timestamp || 'Waktu tidak tersedia';
+            return date.toLocaleString('id-ID', {
+                day: '2-digit', month: 'short', year: 'numeric',
+                hour: '2-digit', minute: '2-digit'
+            });
+        }
+
+        function saveProjects() {
+            try {
+                localStorage.setItem('karyaku_projects', JSON.stringify(state.projects));
+            } catch (error) {
+                showToast('Data Tidak Tersimpan', 'Browser gagal menyimpan perubahan ke LocalStorage.', true);
+                console.error('Karyaku: penyimpanan karya gagal.', error);
+            }
+        }
+
+        const storedProfile = safeReadJSON(`karyaku_profile_${state.user.npm}`, null);
+        if (storedProfile) state.user = { ...state.user, ...storedProfile };
+        const storedActivities = safeReadJSON('karyaku_activities', []);
+        state.activities = Array.isArray(storedActivities)
+            ? storedActivities.filter(item => item && item.npm === state.user.npm)
+            : [];
+        const storedPreferences = safeReadJSON('karyaku_preferences', null);
+        if (storedPreferences) state.preferences = { ...state.preferences, ...storedPreferences };
+
+
+        // ===== TAHAP 3 (parsial): Upload dinamis + tim + validasi =====
+        const esc = (t) => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        const MAX_MB = { pdf: 10, image: 5, video: 100, file: 25 };
+        const D = (key,label,desc,type,req=false) => ({key,label,desc,type,req});
+        const DOC_REQ = {
+            'Software': [
+                D('proposal','Proposal Proyek','Latar belakang, tujuan, dan ruang lingkup proyek.','pdf',true),
+                D('feasibility','Studi Kelayakan (Feasibility Study)','Analisis kelayakan teknis, ekonomi, dan operasional.','pdf'),
+                D('spmp','SPMP','Rencana manajemen proyek: jadwal, risiko, tim.','pdf',true),
+                D('srs','SRS','Spesifikasi kebutuhan fungsional dan nonfungsional.','pdf',true),
+                D('dds','DDS','Rancangan rinci arsitektur, database, dan modul.','pdf',true),
+                D('uml','Perancangan Sistem / UML','Use case, class, sequence, ERD (jika tersedia).','pdf'),
+                D('testing','Dokumentasi Pengujian','Skenario, hasil, dan status pengujian.','pdf',true),
+                D('manual','User Manual','Panduan penggunaan aplikasi.','pdf'),
+                D('techother','Dokumentasi Teknis Lainnya','Dokumen teknis tambahan jika diperlukan.','pdf'),
+                D('repo','Tautan Repository (GitHub)','Kosongkan jika repository bersifat privat.','link'),
+                D('demo','Tautan Demo Aplikasi / Website','URL aplikasi yang dapat dicoba.','link'),
+                D('screens','Screenshot Aplikasi','Bukti visual tampilan aplikasi.','image',true),
+                D('video','Video Demonstrasi','Opsional, MP4 maks. 100 MB.','video')],
+            'Karya Ilmiah / Penelitian': [
+                D('paper','Dokumen Karya Ilmiah (PDF)','Naskah utama penelitian.','pdf',true),
+                D('abstract','Abstrak Penelitian','Ringkasan penelitian (teks).','text',true),
+                D('similarity','Laporan Plagiarisme (Similarity Report)','Tidak ditampilkan di galeri; hanya untuk pemeriksa.','pdf',true),
+                D('publication','Informasi Publikasi / Jurnal','Nama jurnal/prosiding, jika sudah terbit.','text')],
+            'Hardware / IoT': [
+                D('proposal','Proposal / Deskripsi Proyek','Jika tersedia.','pdf'),
+                D('video','Video Demonstrasi Perangkat Bekerja','Bukti utama: perangkat harus terlihat berfungsi nyata.','video',true),
+                D('photos','Foto Perangkat (beberapa sudut)','Pilih minimal 3 foto.','image',true),
+                D('schematic','Diagram Rangkaian / Skema','Jika tersedia.','image'),
+                D('components','Dokumentasi Komponen & Spesifikasi','Daftar komponen dan spesifikasinya.','pdf',true),
+                D('repo','Source Code / Repository','Jika tersedia.','link'),
+                D('budget','Rincian Anggaran Biaya','Jika ada.','pdf'),
+                D('testing','Hasil Pengujian Perangkat','Jika tersedia.','pdf')],
+            'Desain UI/UX': [
+                D('files','File Hasil Karya / Portofolio','PDF portofolio atau ekspor desain.','pdf',true),
+                D('images','Gambar Hasil Desain (kualitas baik)','Pilih satu atau lebih gambar.','image',true),
+                D('concept','Deskripsi Konsep & Proses Kreatif','Teks singkat.','text',true),
+                D('figma','Tautan Figma / Prototipe','Jika tersedia.','link'),
+                D('source','File Sumber Desain','Opsional (maks. 25 MB).','file')],
+            'Multimedia / Video': [
+                D('files','File Hasil Karya / Portofolio','PDF portofolio atau berkas karya.','pdf',true),
+                D('images','Gambar / Poster Hasil Karya','Kualitas baik.','image',true),
+                D('video','Video / Animasi Demonstrasi','Jika karya berbentuk animasi atau multimedia.','video'),
+                D('concept','Deskripsi Konsep & Proses Kreatif','Teks singkat.','text',true),
+                D('source','File Sumber / Pendukung','Opsional (maks. 25 MB).','file')],
+            'Lainnya': [
+                D('main','Dokumen / Berkas Utama','Berkas inti karya (PDF).','pdf',true),
+                D('desc2','Penjelasan Karya & Bukti Pengerjaan','Jelaskan karya dan cara pembuktiannya.','text',true),
+                D('support','Berkas Pendukung','Opsional.','file'),
+                D('link','Tautan Pendukung','Jika tersedia.','link')]
+        };
+        const ACCEPT = { pdf:'.pdf', image:'image/*', video:'video/mp4,video/webm', file:'' };
+        const TEAM_ROLES = ['Project Manager','System Analyst','UI/UX Designer','Programmer / Developer','Database Designer','Hardware Engineer','Documentation','Quality Assurance / Tester'];
+        // Direktori mahasiswa DEMO (bukan data nyata)
+        const STUDENT_DIR = [
+            {npm:'250840048',name:'Ardinos Aritonang'},{npm:'250840050',name:'Marchell Agusto'},
+            {npm:'250840055',name:'Chaterine Simarmata'},{npm:'250840061',name:'Samuel Saragih'},{npm:'250840072',name:'James Fredrick'}];
+        let draftTeam = [];
+
+        function renderDocFields(cat) {
+            const list = DOC_REQ[cat] || DOC_REQ['Lainnya'];
+            const cls = 'w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-maroon-100 file:text-maroon-800 cursor-pointer';
+            const inp = 'w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs';
+            return list.map(d => {
+                let field;
+                if (d.type === 'link') field = `<input type="url" id="doc-${d.key}" placeholder="https://..." class="${inp}">`;
+                else if (d.type === 'text') field = `<textarea id="doc-${d.key}" rows="2" class="${inp}"></textarea>`;
+                else field = `<input type="file" id="doc-${d.key}" accept="${ACCEPT[d.type]}" ${d.key==='photos'||d.key==='images'||d.key==='screens'?'multiple':''} class="${cls}">`;
+                const badge = d.req ? '<span class="ml-2 text-[10px] px-1.5 py-0.5 rounded bg-red-100 text-red-700 font-bold">WAJIB</span>' : '<span class="ml-2 text-[10px] px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 font-bold">OPSIONAL</span>';
+                return `<div class="bg-white border border-slate-200 rounded-xl p-3"><label class="block text-xs font-bold text-slate-800">${d.label}${badge}</label><p class="text-[11px] text-slate-500 mb-2">${d.desc}</p>${field}</div>`;
+            }).join('');
+        }
+
+        function renderTeamDraft() {
+            const box = document.getElementById('team-list'); if (!box) return;
+            box.innerHTML = draftTeam.length ? draftTeam.map((m,i)=>`<div class="flex items-center justify-between bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs"><span><strong>${esc(m.name)}</strong> (${m.npm}) • ${esc(m.role)} <em class="text-amber-600">— Menunggu Konfirmasi</em></span><button type="button" onclick="removeTeamMember(${i})" class="text-red-600 font-bold">Hapus</button></div>`).join('') : '<p class="text-xs text-slate-500">Belum ada anggota. Proyek individu jika dikosongkan.</p>';
+        }
+        function searchStudents(q) {
+            q = q.trim().toLowerCase(); const res = document.getElementById('team-results');
+            const hits = q ? STUDENT_DIR.filter(s => s.npm !== state.user.npm && (s.name.toLowerCase().includes(q) || s.npm.includes(q))) : [];
+            res.innerHTML = hits.map(s=>`<button type="button" onclick="addTeamMember('${s.npm}')" class="block w-full text-left px-3 py-2 text-xs bg-slate-50 hover:bg-maroon-100 rounded-lg">${esc(s.name)} — ${s.npm}</button>`).join('') || (q ? '<p class="text-xs text-slate-500">Mahasiswa tidak ditemukan.</p>' : '');
+        }
+        function addTeamMember(npm) {
+            if (draftTeam.some(m => m.npm === npm)) return showToast('Duplikat', 'Mahasiswa sudah ada di daftar tim.', true);
+            const s = STUDENT_DIR.find(x => x.npm === npm);
+            draftTeam.push({ npm, name: s.name, role: document.getElementById('team-role').value, status: 'Menunggu Konfirmasi' });
+            document.getElementById('team-search').value=''; document.getElementById('team-results').innerHTML=''; renderTeamDraft();
+        }
+        function removeTeamMember(i) { draftTeam.splice(i,1); renderTeamDraft(); }
+
+        function validateUpload(cat) {
+            const errors = [];
+            (DOC_REQ[cat] || []).forEach(d => {
+                const el = document.getElementById('doc-' + d.key); if (!el) return;
+                if (d.type === 'link' || d.type === 'text') {
+                    const v = el.value.trim();
+                    if (d.req && !v) errors.push(`${d.label} wajib diisi.`);
+                    if (v && d.type === 'link' && !/^https?:\/\//i.test(v)) errors.push(`${d.label}: tautan harus diawali http(s)://`);
+                    return;
+                }
+                const files = [...el.files];
+                if (d.req && !files.length) errors.push(`${d.label} wajib diunggah.`);
+                if (d.key === 'photos' && files.length && files.length < 3) errors.push('Foto perangkat: pilih minimal 3 foto.');
+                files.forEach(f => {
+                    if (d.type === 'pdf' && !/\.pdf$/i.test(f.name)) errors.push(`${d.label}: ${f.name} bukan PDF.`);
+                    if (f.size > MAX_MB[d.type] * 1048576) errors.push(`${d.label}: ${f.name} melebihi ${MAX_MB[d.type]} MB.`);
+                });
+            });
+            return errors;
+        }
+        function collectDocs(cat) {
+            return (DOC_REQ[cat] || []).map(d => {
+                const el = document.getElementById('doc-' + d.key); if (!el) return null;
+                const val = (d.type==='link'||d.type==='text') ? esc(el.value.trim()) : [...el.files].map(f => f.name).join(', ');
+                return val ? { key:d.key, label:d.label, type:d.type, req:d.req, value:val } : null;
+            }).filter(Boolean);
+        }
+
+        // Panel detail: dokumen per kategori + anggota (dengan status konfirmasi)
+        function renderProjectExtras(p) {
+            const members = p.members || [];
+            const docs = p.docs || [];
+            const visibleDocs = docs.filter(d =>
+                d.key !== 'similarity' &&
+                d.type !== 'file' &&
+                !/\.zip($|\b)/i.test(d.value || '')
+            );
+            const owner = state.user.npm === p.npm;
+            const memHtml = [`<li class="flex justify-between"><span><strong>${esc(p.author)}</strong> (${p.npm}) • Pengunggah Utama</span><span class="text-emerald-600 font-bold">Diterima</span></li>`]
+                .concat(members.map((m,i)=>`<li class="flex justify-between gap-2"><span><strong>${esc(m.name)}</strong> (${m.npm}) • ${esc(m.role)}</span><span class="${m.status==='Diterima'?'text-emerald-600':m.status==='Ditolak'?'text-red-600':'text-amber-600'} font-bold">${m.status}${owner && m.status==='Menunggu Konfirmasi' ? ` <button onclick="demoRespond(${p.id},${i},true)" class="underline">[Demo: terima]</button> <button onclick="demoRespond(${p.id},${i},false)" class="underline">[tolak]</button>`:''}</span></li>`)).join('');
+            return `<div class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+                <h3 class="text-sm font-bold text-slate-900 mb-3"><i class="fa-solid fa-users text-maroon-800 mr-2"></i>${members.length ? 'Karya Kelompok' : 'Karya Individu'}</h3>
+                <ul class="space-y-2 text-xs">${memHtml}</ul>
+                ${members.length ? '<p class="text-[10px] text-slate-500 mt-2">Hanya anggota berstatus Diterima yang diakui sebagai kontributor. Tombol “Demo” mensimulasikan respons anggota karena prototipe ini belum punya akun multi-pengguna.</p>' : ''}
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+                <h3 class="text-sm font-bold text-slate-900 mb-3"><i class="fa-solid fa-folder-open text-maroon-800 mr-2"></i>Dokumen Pendukung (${esc(p.category)})</h3>
+                ${visibleDocs.length ? '<ul class="space-y-1 text-xs">' + visibleDocs.map(d=>`<li><strong>${d.label}</strong>: <span class="text-slate-600">${d.value}</span></li>`).join('') + '</ul><p class="text-[10px] text-slate-500 mt-2">Catatan prototipe: hanya nama berkas yang tersimpan; berkas asli belum diunggah ke server.</p>' : '<p class="text-xs text-slate-500">Karya contoh (data demonstrasi) tanpa rincian dokumen per kategori.</p>'}
+            </div>`;
+        }
+        function demoRespond(pid, i, ok) {
+            const p = state.projects.find(x => x.id === pid); p.members[i].status = ok ? 'Diterima' : 'Ditolak';
+            saveProjects(); state.selectedProject = p; render();
+            showToast(ok ? 'Anggota menerima' : 'Anggota menolak', '(Simulasi demo)');
+        }
+
+        function saveProjects() {
+            try {
+                localStorage.setItem('karyaku_projects', JSON.stringify(state.projects));
+            } catch (error) {
+                showToast('Data Tidak Tersimpan', 'Browser gagal menyimpan perubahan ke LocalStorage.', true);
+                console.error('Karyaku: penyimpanan karya gagal.', error);
+            }
+        }
+
+        function showToast(title, desc, isError = false) {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toast-icon');
+            document.getElementById('toast-title').innerText = title;
+            document.getElementById('toast-desc').innerText = desc;
+            icon.innerHTML = isError ? '<i class="fa-solid fa-circle-exclamation text-red-500"></i>' : '<i class="fa-solid fa-circle-check text-orange-500"></i>';
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3500);
+        }
+
+        function navigate(view, data = null) {
+            state.currentView = view;
+            if (data) state.selectedProject = data;
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function render() {
+            const app = document.getElementById('app');
+            if (state.currentView === 'auth') {
+                app.innerHTML = renderAuthView();
+            } else {
+                const isAdmin = state.user.role === 'admin';
+                app.innerHTML = `
+                    ${renderNavbar()}
+                    <div class="flex-grow flex flex-col md:flex-row">
+                        ${renderSidebar()}
+                        <main class="flex-grow p-4 sm:p-8 animate-fade-in bg-slate-100 overflow-y-auto">
+                            ${isAdmin ? renderAdminContent() : renderStudentContent()}
+                        </main>
+                    </div>
+                    ${renderFooter()}
+                `;
+            }
+            attachListeners();
+        }
+
+        function renderAuthView() {
+            return `
+                <div class="min-h-screen flex items-center justify-center bg-slate-900 p-6 relative overflow-hidden">
+                    <div class="absolute -top-40 -left-40 w-96 h-96 bg-maroon-800/30 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-orange-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                    <div class="max-w-md w-full bg-slate-800/90 backdrop-blur-xl border border-slate-700 rounded-3xl p-8 shadow-2xl relative z-10 animate-fade-in">
+                        <div class="text-center mb-8">
+                            <div class="flex justify-center mb-4">
+                                ${officialLogoHTML('w-20 h-20')}
+                            </div>
+                            <h1 class="text-2xl font-extrabold text-white tracking-tight">KARYAKU</h1>
+                            <p class="text-[11px] text-yellow-400 font-bold tracking-wider uppercase mt-1">Universitas Katolik Santo Thomas Medan</p>
+                            <p class="text-[10px] text-slate-400 tracking-wide uppercase">Fakultas Ilmu Komputer</p>
+                        </div>
+
+                        <!-- Role Switcher -->
+                        <div class="flex bg-slate-900 p-1 rounded-xl mb-6">
+                            <button onclick="setAuthRole('student')" class="flex-1 py-2 text-xs font-bold rounded-lg transition ${state.authRole === 'student' ? 'bg-maroon-800 text-white shadow' : 'text-slate-400 hover:text-white'}">Mahasiswa</button>
+                            <button onclick="setAuthRole('admin')" class="flex-1 py-2 text-xs font-bold rounded-lg transition ${state.authRole === 'admin' ? 'bg-maroon-800 text-white shadow' : 'text-slate-400 hover:text-white'}">Admin Fakultas</button>
+                        </div>
+
+                        ${state.authRole === 'student' ? `
+                            <div class="flex bg-slate-900/60 p-1 rounded-xl mb-6">
+                                <button onclick="setAuthMode('login')" class="flex-1 py-1.5 text-xs font-bold rounded-lg transition ${state.authMode === 'login' ? 'bg-slate-700 text-white shadow' : 'text-slate-400 hover:text-white'}">Masuk</button>
+                                <button onclick="setAuthMode('register')" class="flex-1 py-1.5 text-xs font-bold rounded-lg transition ${state.authMode === 'register' ? 'bg-slate-700 text-white shadow' : 'text-slate-400 hover:text-white'}">Daftar Akun</button>
+                            </div>
+                        ` : ''}
+
+                        <form id="auth-form" class="space-y-4">
+                            ${state.authRole === 'student' && state.authMode === 'register' ? `
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-300 uppercase mb-1.5">Nama Lengkap & Gelar</label>
+                                    <div class="relative">
+                                        <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400"><i class="fa-solid fa-user"></i></span>
+                                        <input type="text" id="reg-name" required value="${state.user.name}" class="w-full pl-11 pr-4 py-3 bg-slate-900 border border-slate-700 rounded-xl text-white text-sm focus:outline-none focus:border-maroon-700">
+                                    </div>
+                                </div>
+                            ` : ''}
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 uppercase mb-1.5">${state.authRole === 'admin' ? 'Username Admin' : 'NPM Mahasiswa'}</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400"><i class="fa-solid fa-id-card"></i></span>
+                                    <input type="text" id="auth-npm" required value="${state.authRole === 'admin' ? 'admin_FIKOM' : state.user.npm}" class="w-full pl-11 pr-4 py-3 bg-slate-900 border border-slate-700 rounded-xl text-white text-sm focus:outline-none focus:border-maroon-700">
+                                </div>
+                            </div>
+                            ${state.authRole === 'student' ? `
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-300 uppercase mb-1.5">Program Studi</label>
+                                    <select id="auth-prodi" class="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-xl text-white text-sm focus:outline-none focus:border-maroon-700">
+                                        <option value="Teknik Informatika" ${state.user.prodi === 'Teknik Informatika' ? 'selected' : ''}>Teknik Informatika (S1)</option>
+                                        <option value="Sistem Informasi" ${state.user.prodi === 'Sistem Informasi' ? 'selected' : ''}>Sistem Informasi (S1)</option>
+                                        <option value="Sains Data" ${state.user.prodi === 'Sains Data' ? 'selected' : ''}>Sains Data (S1)</option>
+                                    </select>
+                                </div>
+                            ` : ''}
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 uppercase mb-1.5">Kata Sandi</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400"><i class="fa-solid fa-lock"></i></span>
+                                    <input type="password" id="auth-pass" required value="********" class="w-full pl-11 pr-4 py-3 bg-slate-900 border border-slate-700 rounded-xl text-white text-sm focus:outline-none focus:border-maroon-700">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 bg-maroon-800 hover:bg-maroon-700 text-white font-bold rounded-xl shadow-lg transition flex items-center justify-center space-x-2 text-sm mt-2">
+                                <span>${state.authRole === 'admin' ? 'Masuk ke Dashboard Admin' : (state.authMode === 'login' ? 'Masuk ke Dashboard' : 'Daftar & Buat Akun')}</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </form>
+
+                        <div class="mt-6 pt-6 border-t border-slate-700 text-center">
+                            <p class="text-xs text-slate-400">Demo Cepat: Pilih peran di atas, lalu klik tombol masuk.</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderNavbar() {
+            const isAdmin = state.user.role === 'admin';
+            return `
+                <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+                        <div class="flex items-center space-x-3 cursor-pointer" onclick="navigate('${isAdmin ? 'admin_dashboard' : 'dashboard'}')">
+                            ${officialLogoHTML('w-11 h-11')}
+                            <div>
+                                <span class="text-lg font-black text-slate-900 tracking-tight">KARYAKU</span>
+                                <p class="text-[9px] text-maroon-800 font-bold tracking-wider">FIKOM UNIKA MEDAN</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-4">
+                            <div class="flex items-center space-x-3 cursor-pointer p-1.5 rounded-xl hover:bg-slate-100 transition" onclick="navigate('${isAdmin ? 'admin_dashboard' : 'profile'}')">
+                                <div class="hidden sm:block text-right">
+                                    <div class="text-sm font-bold text-slate-900">${state.user.name}</div>
+                                    <div class="text-xs text-maroon-800 font-semibold">${isAdmin ? 'Admin Fakultas' : state.user.npm}</div>
+                                </div>
+                                <img src="${state.user.avatar}" alt="Avatar" class="w-10 h-10 rounded-full border-2 border-maroon-800 object-cover shadow-sm">
+                            </div>
+                            <button onclick="navigate('auth')" title="Keluar" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-red-50 hover:text-red-600 text-slate-600 transition flex items-center justify-center">
+                                <i class="fa-solid fa-power-off"></i>
+                            </button>
+                        </div>
+                    </div>
+                </header>
+            `;
+        }
+
+        function renderSidebar() {
+            const isAdmin = state.user.role === 'admin';
+            const menuItems = isAdmin ? [
+                { id: 'admin_dashboard', label: 'Dashboard Admin', icon: 'fa-gauge' },
+                { id: 'gallery', label: 'Galeri Pameran', icon: 'fa-images' },
+                { id: 'sop', label: 'SOP & Panduan', icon: 'fa-book-bookmark' }
+            ] : [
+                { id: 'dashboard', label: 'Dashboard', icon: 'fa-chart-pie' },
+                { id: 'gallery', label: 'Galeri Pameran', icon: 'fa-images' },
+                { id: 'upload', label: 'Upload Karya', icon: 'fa-cloud-arrow-up' },
+                { id: 'my_works', label: 'Karya Saya', icon: 'fa-folder-open' },
+                { id: 'profile', label: 'Profil Akun', icon: 'fa-user-gear' },
+                { id: 'sop', label: 'SOP / Panduan', icon: 'fa-book-bookmark' },
+                { id: 'settings', label: 'Pengaturan', icon: 'fa-gear' }
+            ];
+
+            return `
+                <aside class="w-full md:w-64 bg-white border-r border-slate-200 p-4 flex flex-col space-y-1 flex-shrink-0">
+                    <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-2">Menu Navigasi</div>
+                    ${menuItems.map(m => `
+                        <button onclick="navigate('${m.id}')" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-semibold transition ${state.currentView === m.id ? 'bg-maroon-800 text-white shadow-md' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}">
+                            <i class="fa-solid ${m.icon} w-5 text-center"></i>
+                            <span>${m.label}</span>
+                        </button>
+                    `).join('')}
+                </aside>
+            `;
+        }
+
+        function renderFooter() {
+            return `
+                <footer class="bg-white border-t border-slate-200 text-slate-500 py-6 px-4 sm:px-6 lg:px-8 text-center text-xs">
+                    <p>© 2026 Karyaku Platform. Fakultas Ilmu Komputer - Universitas Katolik Santo Thomas Medan.</p>
+                    <p class="text-maroon-800 font-semibold mt-1">Sistem Pameran Interaktif & Perlindungan Hak Cipta Read-Only Terintegrasi.</p>
+                </footer>
+            `;
+        }
+
+        function renderStudentContent() {
+            switch(state.currentView) {
+                case 'dashboard': return renderStudentDashboard();
+                case 'gallery': return renderGalleryView();
+                case 'upload': return renderUploadView();
+                case 'my_works': return renderMyWorksView();
+                case 'profile': return renderProfileView();
+                case 'sop': return renderSopView();
+                case 'detail': return renderDetailView();
+                case 'settings': return renderSettingsView();
+                case 'creator_profile': return renderCreatorProfile();
+                default: return renderStudentDashboard();
+            }
+        }
+
+        function renderAdminContent() {
+            switch(state.currentView) {
+                case 'admin_dashboard': return renderAdminDashboard();
+                case 'gallery': return renderGalleryView();
+                case 'sop': return renderSopView();
+                case 'detail': return renderDetailView();
+                case 'creator_profile': return renderCreatorProfile();
+                default: return renderAdminDashboard();
+            }
+        }
+
+        function renderStudentDashboard() {
+            const myWorks = getOwnedProjects();
+            const pendingCount = myWorks.filter(p => p.status === 'Menunggu Persetujuan').length;
+            const approvedCount = myWorks.filter(p => p.status === 'Disetujui').length;
+            const rejectedCount = myWorks.filter(p => p.status === 'Ditolak').length;
+            const recentWorks = [...myWorks].sort((a, b) =>
+                new Date(b.submittedAtISO || b.submittedAt).getTime() -
+                new Date(a.submittedAtISO || a.submittedAt).getTime()
+            ).slice(0, 5);
+            const recentActivities = state.activities.slice(0, 6);
+
+            return `
+                <div class="space-y-8">
+                    <!-- Welcome Banner -->
+                    <div class="bg-maroon-gradient rounded-3xl p-8 text-white shadow-xl relative overflow-hidden">
+                        <div class="absolute right-0 top-0 w-96 h-96 bg-orange-600/10 rounded-full blur-3xl pointer-events-none"></div>
+                        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative z-10">
+                            <div class="flex items-center space-x-5">
+                                <img src="${state.user.avatar}" alt="Avatar" class="w-20 h-20 rounded-2xl border-2 border-white/50 object-cover shadow-lg">
+                                <div>
+                                    <div class="flex items-center space-x-3">
+                                        <h2 class="text-2xl font-black">Selamat Datang, ${state.user.name}!</h2>
+                                        <span class="px-3 py-1 bg-white/10 border border-white/20 text-yellow-300 text-xs font-bold rounded-full">Mahasiswa Aktif</span>
+                                    </div>
+                                    <p class="text-sm text-slate-200 mt-1">${state.user.prodi} • NPM: ${state.user.npm} • ${state.user.faculty}</p>
+                                    <p class="text-xs text-slate-300 mt-0.5">Universitas Katolik Santo Thomas Medan</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3 w-full md:w-auto">
+                                <button onclick="navigate('upload')" class="flex-1 md:flex-none px-6 py-3 bg-white text-maroon-900 text-sm font-bold rounded-xl shadow-lg hover:bg-slate-100 transition">
+                                    <i class="fa-solid fa-cloud-arrow-up mr-2 text-maroon-800"></i>Upload Karya Baru
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center space-x-4">
+                            <div class="w-14 h-14 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center text-2xl font-bold">
+                                <i class="fa-solid fa-folder-open"></i>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-black text-slate-900">${myWorks.length}</div>
+                                <div class="text-xs text-slate-500 font-medium">Total Diunggah</div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center space-x-4">
+                            <div class="w-14 h-14 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl font-bold">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-black text-slate-900">${pendingCount}</div>
+                                <div class="text-xs text-slate-500 font-medium">Menunggu Persetujuan</div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center space-x-4">
+                            <div class="w-14 h-14 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl font-bold">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-black text-slate-900">${approvedCount}</div>
+                                <div class="text-xs text-slate-500 font-medium">Karya Disetujui (Tayang)</div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center space-x-4">
+                            <div class="w-14 h-14 rounded-xl bg-red-100 text-red-600 flex items-center justify-center text-2xl font-bold">
+                                <i class="fa-solid fa-circle-xmark"></i>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-black text-slate-900">${rejectedCount}</div>
+                                <div class="text-xs text-slate-500 font-medium">Karya Ditolak</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Works Status Tracker -->
+                    <div class="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm">
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900">Status Pengiriman & Antrean Karya</h3>
+                                <p class="text-xs text-slate-500">Pantau proses pemeriksaan admin (Target waktu pemeriksaan maksimal 24 jam).</p>
+                            </div>
+                            <button onclick="navigate('my_works')" class="text-xs font-bold text-maroon-800 hover:underline">Lihat Semua →</button>
+                        </div>
+
+                        <div class="space-y-4">
+                            ${myWorks.length === 0 ? `
+                                <div class="py-12 text-center text-slate-400">
+                                    <i class="fa-solid fa-folder-open text-4xl mb-3"></i>
+                                    <p class="text-sm font-medium">Belum ada karya yang diunggah.</p>
+                                </div>
+                            ` : recentWorks.map(p => `
+                                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                                    <div class="flex items-center space-x-4">
+                                        <img src="${p.thumbnail}" alt="Thumb" class="w-16 h-16 rounded-xl object-cover border border-slate-300">
+                                        <div>
+                                            <div class="flex items-center space-x-2 mb-1">
+                                                <span class="px-2 py-0.5 bg-maroon-50 text-maroon-800 text-[10px] font-bold rounded">${p.category}</span>
+                                                <span class="text-xs text-slate-400">${p.submittedAt}</span>
+                                            </div>
+                                            <h4 class="font-bold text-slate-900 text-sm">${p.title}</h4>
+                                            ${p.status === 'Ditolak' && p.rejectionReason ? `
+                                                <p class="text-xs text-red-600 mt-1"><strong>Alasan Penolakan:</strong> ${p.rejectionReason}</p>
+                                            ` : ''}
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center space-x-3 w-full sm:w-auto justify-between sm:justify-end">
+                                        <span class="px-3 py-1 rounded-full text-xs font-bold ${
+                                            p.status === 'Disetujui' ? 'bg-emerald-100 text-emerald-700' :
+                                            (p.status === 'Menunggu Persetujuan' ? 'bg-amber-100 text-amber-700' : 'bg-red-100 text-red-700')
+                                        }">${p.status}</span>
+                                        <button onclick='viewProjectDetail(${JSON.stringify(p)})' class="px-3.5 py-2 bg-slate-900 text-white text-xs font-bold rounded-xl hover:bg-maroon-800 transition">Detail</button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+                            <h3 class="text-base font-bold text-slate-900 mb-4"><i class="fa-solid fa-bolt text-yellow-400 mr-2"></i>Aktivitas Terbaru</h3>
+                            ${recentActivities.length ? `
+                                <div class="space-y-3">
+                                    ${recentActivities.map(activity => `
+                                        <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
+                                            <div class="w-8 h-8 shrink-0 rounded-lg bg-maroon-800 text-white flex items-center justify-center text-xs">
+                                                <i class="fa-solid ${activity.type === 'approved' ? 'fa-circle-check' : activity.type === 'rejected' ? 'fa-circle-xmark' : 'fa-cloud-arrow-up'}"></i>
+                                            </div>
+                                            <div>
+                                                <p class="text-xs font-semibold text-slate-700">${esc(activity.message)}</p>
+                                                <p class="text-[10px] text-slate-500 mt-1">${formatActivityTime(activity.timestamp)}</p>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            ` : `
+                                <div class="py-8 text-center text-slate-500 text-xs">Belum ada aktivitas akun yang tercatat.</div>
+                            `}
+                        </div>
+                        <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-base font-bold text-slate-900 mb-2">Portofolio Kreator</h3>
+                                <p class="text-xs text-slate-500">Lihat capaian, karya individu, dan kolaborasi dalam satu halaman portofolio.</p>
+                            </div>
+                            <button onclick="navigate('profile')" class="mt-6 px-5 py-3 bg-maroon-800 text-white rounded-xl text-xs font-bold self-start">
+                                Buka Portofolio Saya
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderAdminDashboard() {
+            const pendingList = state.projects.filter(p => p.status === 'Menunggu Persetujuan');
+            const approvedList = state.projects.filter(p => p.status === 'Disetujui');
+            const rejectedList = state.projects.filter(p => p.status === 'Ditolak');
+
+            return `
+                <div class="space-y-8">
+                    <!-- Admin Welcome Banner -->
+                    <div class="bg-maroon-gradient rounded-3xl p-8 text-white shadow-xl relative overflow-hidden">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="px-3 py-1 bg-white/10 text-yellow-300 rounded-full text-xs font-bold">Admin Fakultas FIKOM</span>
+                                <h2 class="text-2xl font-black mt-2">Dashboard Pemeriksaan & Kurasi Karya</h2>
+                                <p class="text-xs text-slate-200 mt-1">Kelola antrean pengiriman mahasiswa, periksa dokumen laporan, dan berikan persetujuan.</p>
+                            </div>
+                            <div class="hidden sm:block text-right">
+                                <div class="text-3xl font-black">${pendingList.length}</div>
+                                <div class="text-xs text-yellow-300 font-semibold">Menunggu Review</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats Row -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center space-x-4">
+                            <div class="w-14 h-14 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl font-bold"><i class="fa-solid fa-clock"></i></div>
+                            <div>
+                                <div class="text-2xl font-black text-slate-900">${pendingList.length}</div>
+                                <div class="text-xs text-slate-500 font-medium">Menunggu Persetujuan</div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center space-x-4">
+                            <div class="w-14 h-14 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl font-bold"><i class="fa-solid fa-circle-check"></i></div>
+                            <div>
+                                <div class="text-2xl font-black text-slate-900">${approvedList.length}</div>
+                                <div class="text-xs text-slate-500 font-medium">Karya Disetujui (Tayang)</div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center space-x-4">
+                            <div class="w-14 h-14 rounded-xl bg-red-100 text-red-600 flex items-center justify-center text-2xl font-bold"><i class="fa-solid fa-circle-xmark"></i></div>
+                            <div>
+                                <div class="text-2xl font-black text-slate-900">${rejectedList.length}</div>
+                                <div class="text-xs text-slate-500 font-medium">Karya Ditolak</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submission Queue Table -->
+                    <div class="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm">
+                        <h3 class="text-lg font-bold text-slate-900 mb-6">Antrean Pengiriman Karya Mahasiswa</h3>
+                        <div class="space-y-4">
+                            ${state.projects.map(p => `
+                                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                                    <div class="flex items-start space-x-4">
+                                        <img src="${p.thumbnail}" alt="Thumb" class="w-20 h-20 rounded-xl object-cover border border-slate-300 flex-shrink-0">
+                                        <div>
+                                            <div class="flex items-center space-x-2 mb-1">
+                                                <span class="px-2.5 py-0.5 bg-maroon-50 text-maroon-800 text-xs font-bold rounded">${p.category}</span>
+                                                <span class="text-xs text-slate-400"><i class="fa-regular fa-clock mr-1"></i>${p.submittedAt}</span>
+                                                <span class="px-2.5 py-0.5 text-xs font-bold rounded ${
+                                                    p.status === 'Disetujui' ? 'bg-emerald-100 text-emerald-700' :
+                                                    (p.status === 'Menunggu Persetujuan' ? 'bg-amber-100 text-amber-700' : 'bg-red-100 text-red-700')
+                                                }">${p.status}</span>
+                                            </div>
+                                            <h4 class="font-bold text-slate-900 text-base mb-1">${p.title}</h4>
+                                            <p class="text-xs text-slate-600 mb-2">Pembuat: <strong>${p.author}</strong> (${p.npm} - ${p.prodi}) • Dosen: ${p.lecturer}</p>
+                                            <p class="text-xs text-slate-500 line-clamp-1">${p.desc}</p>
+                                            ${p.status === 'Ditolak' && p.rejectionReason ? `
+                                                <div class="mt-2 text-xs text-red-600 font-semibold">Alasan Penolakan: ${p.rejectionReason}</div>
+                                            ` : ''}
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center space-x-3 w-full lg:w-auto justify-end">
+                                        <button onclick='viewProjectDetail(${JSON.stringify(p)})' class="px-4 py-2.5 bg-white border border-slate-300 text-slate-700 text-xs font-bold rounded-xl hover:bg-slate-100 transition">Periksa Detail</button>
+                                        ${p.status === 'Menunggu Persetujuan' ? `
+                                            <button onclick="adminApprove(${p.id})" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition shadow">Setujui</button>
+                                            <button onclick="openRejectModal(${p.id})" class="px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-xl transition shadow">Tolak</button>
+                                        ` : `
+                                            <button onclick="adminReset(${p.id})" class="px-3 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold rounded-xl transition">Reset</button>
+                                        `}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        let rejectingProjectId = null;
+        function openRejectModal(id) {
+            rejectingProjectId = id;
+            const modalHTML = `
+                <div id="reject-modal" class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
+                    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+                        <h3 class="text-lg font-black text-slate-900">Alasan Penolakan Karya</h3>
+                        <p class="text-xs text-slate-600">Berikan catatan atau alasan penolakan agar mahasiswa dapat memperbaiki pengajuan mereka.</p>
+                        <textarea id="reject-reason-input" rows="3" placeholder="Contoh: Dokumen laporan PDF kurang lengkap atau format cover belum sesuai..." class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-red-500"></textarea>
+                        <div class="flex items-center justify-end space-x-3 pt-2">
+                            <button onclick="closeRejectModal()" class="px-4 py-2 bg-slate-100 text-slate-700 text-xs font-bold rounded-xl hover:bg-slate-200 transition">Batal</button>
+                            <button onclick="submitReject()" class="px-5 py-2 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-xl transition">Kirim Penolakan</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            const div = document.createElement('div');
+            div.id = 'modal-container';
+            div.innerHTML = modalHTML;
+            document.body.appendChild(div);
+        }
+
+        function closeRejectModal() {
+            const el = document.getElementById('modal-container');
+            if (el) el.remove();
+            rejectingProjectId = null;
+        }
+
+        function submitReject() {
+            const reason = document.getElementById('reject-reason-input').value;
+            if (!reason.trim()) {
+                showToast('Perhatian', 'Mohon tuliskan alasan penolakan.', true);
+                return;
+            }
+            const p = state.projects.find(item => item.id === rejectingProjectId);
+            if (p) {
+                p.status = 'Ditolak';
+                p.rejectionReason = reason;
+                saveProjects();
+                addActivity(`Karya "${p.title}" ditolak oleh admin.`, 'rejected', p.npm);
+                showToast('Karya Ditolak', 'Status pengajuan karya diperbarui menjadi Ditolak.');
+                closeRejectModal();
+                render();
+            }
+        }
+
+        function adminApprove(id) {
+            const p = state.projects.find(item => item.id === id);
+            if (p) {
+                p.status = 'Disetujui';
+                p.rejectionReason = '';
+                saveProjects();
+                addActivity(`Karya "${p.title}" disetujui admin.`, 'approved', p.npm);
+                showToast('Karya Disetujui', 'Karya berhasil disetujui dan otomatis tampil di galeri publik!');
+                render();
+            }
+        }
+
+        function adminReset(id) {
+            const p = state.projects.find(item => item.id === id);
+            if (p) {
+                p.status = 'Menunggu Persetujuan';
+                p.rejectionReason = '';
+                saveProjects();
+                addActivity(`Status karya "${p.title}" dikembalikan ke antrean.`, 'info', p.npm);
+                showToast('Status Direset', 'Karya dikembalikan ke antrean Menunggu Persetujuan.');
+                render();
+            }
+        }
+
+        function renderGalleryView() {
+            const approvedProjects = state.projects.filter(p => p.status === 'Disetujui');
+            const filtered = approvedProjects.filter(p => {
+                const matchCat = state.filterCategory === 'All' || p.category === state.filterCategory;
+                const haystack = `${p.title} ${p.author} ${p.npm}`.toLowerCase();
+                const matchQuery = !state.searchQuery || haystack.includes(state.searchQuery.toLowerCase());
+                return matchCat && matchQuery;
+            });
+
+            const sorted = [...filtered].sort((a, b) => {
+                switch (state.gallerySort) {
+                    case 'popular': return b.views - a.views;
+                    case 'liked': return b.likes - a.likes;
+                    case 'title': return a.title.localeCompare(b.title);
+                    case 'newest':
+                    default: return new Date(b.submittedAt).getTime() - new Date(a.submittedAt).getTime();
+                }
+            });
+
+            const visibleProjects = sorted.slice(0, state.galleryLimit);
+            const totalCount = filtered.length;
+
+            return `
+                <div class="space-y-8">
+                    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-2xl font-black text-slate-900">Galeri Pameran & Perpustakaan Referensi</h2>
+                            <p class="text-sm text-slate-600">Jelajahi inovasi digital mahasiswa FIKOM Unika Santo Thomas Medan.</p>
+                        </div>
+                        <div class="flex w-full md:w-auto items-center gap-3">
+                            <div class="w-full md:w-72">
+                                <input type="text" id="gallery-search" value="${state.searchQuery}" oninput="handleSearch(this.value)" placeholder="Cari judul atau kreator..." class="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-maroon-800 shadow-sm">
+                            </div>
+                            <select id="gallery-sort" onchange="setSortMode(this.value)" class="px-3 py-2.5 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 shadow-sm focus:outline-none focus:border-maroon-800">
+                                <option value="newest" ${state.gallerySort === 'newest' ? 'selected' : ''}>Terbaru</option>
+                                <option value="popular" ${state.gallerySort === 'popular' ? 'selected' : ''}>Paling Banyak Dilihat</option>
+                                <option value="liked" ${state.gallerySort === 'liked' ? 'selected' : ''}>Paling Banyak Disukai</option>
+                                <option value="title" ${state.gallerySort === 'title' ? 'selected' : ''}>Judul A–Z</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex flex-wrap gap-2">
+                            ${['All', 'Software', 'Karya Ilmiah / Penelitian', 'Desain UI/UX', 'Multimedia / Video', 'Hardware / IoT', 'Lainnya'].map(cat => `
+                                <button onclick="setCategoryFilter('${cat}')" class="px-4 py-2 rounded-xl text-xs font-bold transition ${state.filterCategory === cat ? 'bg-maroon-800 text-white shadow' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'}">
+                                    ${cat === 'All' ? 'Semua Kategori' : cat}
+                                    <span class="ml-1 opacity-70">(${cat === 'All' ? approvedProjects.length : approvedProjects.filter(p => p.category === cat).length})</span>
+                                </button>
+                            `).join('')}
+                        </div>
+                        <div class="text-xs font-semibold text-slate-500">${totalCount} karya ditampilkan</div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        ${visibleProjects.length === 0 ? `
+                            <div class="col-span-full py-16 text-center text-slate-400">
+                                <i class="fa-solid fa-folder-open text-4xl mb-3"></i>
+                                <p class="text-sm font-medium">Tidak ada karya yang disetujui ditemukan.</p>
+                            </div>
+                        ` : visibleProjects.map(p => `
+                            <div class="bg-white border border-slate-200 rounded-3xl overflow-hidden hover:shadow-xl transition flex flex-col">
+                                <div class="relative h-56 bg-slate-900 overflow-hidden">
+                                    <img src="${p.thumbnail}" alt="Cover ${p.title}" class="w-full h-full object-cover">
+                                </div>
+                                <div class="p-6 flex-grow flex flex-col justify-between">
+                                    <div>
+                                        <div class="flex items-center justify-between text-xs text-slate-500 mb-2">
+                                            <button onclick="openCreator('${esc(p.npm)}')" class="hover:text-maroon-800 transition"><i class="fa-solid fa-user text-maroon-800 mr-1"></i>${esc(p.author)} (${esc(p.prodi)})</button>
+                                        </div>
+                                        <h3 class="font-extrabold text-slate-900 text-lg mb-2 line-clamp-1">${p.title}</h3>
+                                        <p class="text-xs text-slate-600 mb-4 line-clamp-2">${p.desc}</p>
+                                    </div>
+                                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                                        <div class="flex items-center space-x-4 text-xs text-slate-500">
+                                            <button onclick="likeProject(${p.id})" class="hover:text-red-500 transition flex items-center space-x-1">
+                                                <i class="fa-solid fa-heart text-red-500"></i>
+                                                <span class="font-bold">${p.likes}</span>
+                                            </button>
+                                            <span><i class="fa-solid fa-eye text-slate-400 mr-1"></i>${p.views}</span>
+                                        </div>
+                                        <button onclick='viewProjectDetail(${JSON.stringify(p)})' class="px-4 py-2.5 bg-maroon-800 hover:bg-maroon-900 text-white text-xs font-bold rounded-xl shadow transition">
+                                            Lihat Detail & Laporan
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    ${state.galleryLimit < filtered.length ? `
+                        <div class="flex justify-center pt-2">
+                            <button onclick="loadMoreGallery()" class="px-5 py-3 bg-white border border-slate-200 text-slate-700 rounded-xl text-xs font-bold hover:bg-slate-50 transition shadow-sm">
+                                Muat Lebih (${Math.min(state.galleryLimit + 9, filtered.length)} / ${filtered.length})
+                            </button>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        function setCategoryFilter(cat) {
+            state.filterCategory = cat;
+            state.galleryLimit = 9;
+            render();
+        }
+
+        function setMyWorkStatus(status) {
+            state.myWorkStatus = status;
+            render();
+        }
+
+        function setMyWorkCategory(category) {
+            state.myWorkCategory = category;
+            render();
+        }
+
+        function setMyWorkSearch(value) {
+            state.myWorkSearch = value;
+            render();
+            const input = document.querySelector('input[placeholder="Cari judul atau deskripsi..."]');
+            if (input) {
+                input.focus();
+                input.setSelectionRange(value.length, value.length);
+            }
+        }
+
+        function setSortMode(value) {
+            state.gallerySort = value;
+            state.galleryLimit = 9;
+            render();
+        }
+
+        function loadMoreGallery() {
+            state.galleryLimit += 9;
+            render();
+        }
+
+        function handleSearch(val) {
+            const searchInput = document.getElementById('gallery-search');
+            const cursorPosition = searchInput ? searchInput.selectionStart : val.length;
+            state.searchQuery = val;
+            state.galleryLimit = 9;
+            render();
+            const updatedSearchInput = document.getElementById('gallery-search');
+            if (updatedSearchInput) {
+                updatedSearchInput.focus();
+                updatedSearchInput.setSelectionRange(cursorPosition, cursorPosition);
+            }
+        }
+
+        function likeProject(id) {
+            const p = state.projects.find(item => item.id === id);
+            if (p) {
+                p.likes += 1;
+                saveProjects();
+                showToast('Apresiasi Tercatat', 'Terima kasih telah memberikan Suka (Like)!');
+                render();
+            }
+        }
+
+        function viewProjectDetail(p) {
+            p.views += 1;
+            saveProjects();
+            navigate('detail', p);
+        }
+
+        function renderDetailView() {
+            const p = state.selectedProject || state.projects[0];
+            const demoDocs = p.isDemo && window.KARYAKU_DEMO_DOCS
+                ? (p.demoDocs || window.KARYAKU_DEMO_DOCS[p.id] || [])
+                : [];
+            const creator = p.creator || {
+                name: p.author,
+                npm: p.npm,
+                prodi: p.prodi,
+                email: '',
+                phone: '',
+                whatsapp: '',
+                linkedin: '',
+                github: '',
+                portfolio: '',
+                bio: '',
+                avatar: 'https://placehold.co/200x200/6b1d2f/facc15?text=K'
+            };
+            const privacy = p.contactPrivacy || {};
+            const publicContacts = [
+                ...(privacy.email && creator.email ? [{ key: 'email', label: 'Email', icon: 'fa-envelope', href: `mailto:${creator.email}`, text: creator.email }] : []),
+                ...(privacy.phone && creator.phone ? [{ key: 'phone', label: 'Telepon', icon: 'fa-phone', href: `tel:${creator.phone.replace(/\s+/g, '')}`, text: creator.phone }] : []),
+                ...(privacy.whatsapp && creator.whatsapp ? [{ key: 'whatsapp', label: 'WhatsApp', icon: 'fa-whatsapp', href: `https://wa.me/${creator.whatsapp.replace(/\D/g, '')}`, text: creator.whatsapp }] : []),
+                ...(privacy.linkedin && creator.linkedin ? [{ key: 'linkedin', label: 'LinkedIn', icon: 'fa-linkedin', href: creator.linkedin, text: creator.linkedin }] : []),
+                ...(privacy.github && creator.github ? [{ key: 'github', label: 'GitHub', icon: 'fa-github', href: creator.github, text: creator.github }] : []),
+                ...(privacy.portfolio && creator.portfolio ? [{ key: 'portfolio', label: 'Portfolio', icon: 'fa-globe', href: creator.portfolio, text: creator.portfolio }] : [])
+            ];
+            return `
+                <div class="max-w-5xl mx-auto space-y-6">
+                    <button onclick="navigate('gallery')" class="px-4 py-2 bg-white border border-slate-200 text-slate-700 rounded-xl text-xs font-bold hover:bg-slate-50 transition flex items-center space-x-2">
+                        <i class="fa-solid fa-arrow-left"></i><span>Kembali ke Galeri</span>
+                    </button>
+
+                    <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xl">
+                        <div class="bg-slate-950 p-4 sm:p-8">
+                            <img src="${p.thumbnail}" alt="Cover ${p.title}" class="mx-auto w-full max-h-[34rem] object-contain rounded-2xl shadow-xl">
+                        </div>
+
+                        <div class="p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
+                            <div class="lg:col-span-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-6">
+                                <div>
+                                    <span class="px-3 py-1 bg-maroon-50 text-maroon-800 text-xs font-bold rounded-lg mb-2 inline-block">${p.category}</span>
+                                    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">${p.title}</h1>
+                                    <p class="text-xs text-slate-500 mt-1">Kreator: <button onclick="openCreator('${esc(p.npm)}')" class="text-maroon-800 font-bold hover:underline">${esc(p.author)}</button> (${esc(p.npm)} - ${esc(p.prodi)}) • FIKOM Unika</p>
+                                </div>
+                                <span class="self-start sm:self-center px-4 py-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-bold">
+                                    <i class="fa-solid fa-shield-halved mr-1.5"></i>Read-Only HKI Protected
+                                </span>
+                            </div>
+                            <div class="lg:col-span-2 space-y-6">
+                                <div>
+                                    <h3 class="text-base font-bold text-slate-900 mb-2">Deskripsi & Tujuan Proyek</h3>
+                                    <p class="text-sm text-slate-600 leading-relaxed">${p.desc}</p>
+                                </div>
+
+                                ${renderProjectExtras(p)}
+                                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+                                    <h3 class="text-sm font-bold text-slate-900 mb-3 flex items-center">
+                                        <i class="fa-solid fa-user-tie text-maroon-800 mr-2"></i> Informasi Akademik & Artefak
+                                    </h3>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                                        <div>
+                                            <span class="text-slate-500 block">Dosen Pembimbing / Pengampu:</span>
+                                            <strong class="text-slate-900 text-sm">${p.lecturer}</strong>
+                                        </div>
+                                        <div>
+                                            <span class="text-slate-500 block">Link Artefak Utama (Demo / GitHub / Figma):</span>
+                                            <a href="${p.artifactLink}" target="_blank" class="text-maroon-800 font-bold underline truncate block">${p.artifactLink}</a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+                                    <h3 class="text-sm font-bold text-slate-900 mb-3 flex items-center">
+                                        <i class="fa-solid fa-user-check text-maroon-800 mr-2"></i> Profil Kreator & Kontak Publik
+                                    </h3>
+                                    <div class="flex items-center gap-4 mb-4">
+                                        <img src="${creator.avatar}" alt="Creator Avatar" class="w-16 h-16 rounded-2xl object-cover border-2 border-maroon-800 shadow-sm">
+                                        <div>
+                                            <button onclick="openCreator('${esc(p.npm)}')" class="font-bold text-slate-900 text-sm hover:text-maroon-800">${esc(creator.name)}</button>
+                                            <div class="text-[11px] text-slate-500">${creator.prodi} • ${creator.npm}</div>
+                                            ${creator.bio ? `<p class="text-[11px] text-slate-600 mt-1 max-w-md">${creator.bio}</p>` : ''}
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-wrap gap-2">
+                                        ${publicContacts.length ? publicContacts.map(link => `
+                                            <a href="${link.href}" target="_blank" class="inline-flex items-center gap-2 px-3 py-2 bg-white border border-slate-200 rounded-xl text-[11px] font-bold text-slate-700 hover:border-maroon-800 hover:text-maroon-800 transition">
+                                                <i class="fa-solid ${link.icon}"></i>
+                                                <span>${link.label}</span>
+                                            </a>
+                                        `).join('') : '<p class="text-[11px] text-slate-500">Kontak publik belum dibagikan oleh kreator.</p>'}
+                                    </div>
+                                </div>
+
+                                <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                                    <div class="mb-5">
+                                        <h3 class="text-base font-bold text-slate-900 flex items-center">
+                                            <i class="fa-solid fa-book-open-reader text-maroon-800 mr-2"></i> Perpustakaan Dokumen Pembelajaran
+                                        </h3>
+                                        <p class="text-xs text-slate-500 mt-1">Dokumen PDF contoh mengikuti tahapan dan kategori karya. Asumsi atau skenario simulasi diberi penanda di dalam dokumen.</p>
+                                        <p class="text-[10px] text-slate-500 mt-2"><i class="fa-solid fa-lock mr-1"></i>Berkas internal seperti ZIP/source code tidak ditampilkan pada halaman publik. Pada prototype browser, batasannya adalah LocalStorage dan tidak setara keamanan backend produksi.</p>
+                                    </div>
+                                    ${demoDocs.length ? `
+                                        <div class="space-y-3">
+                                            ${demoDocs.map(doc => `
+                                                <article class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                                                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                                                        <div class="min-w-0">
+                                                            <span class="inline-flex px-2 py-1 rounded-md bg-maroon-50 text-maroon-800 text-[10px] font-bold uppercase">${doc.phase}</span>
+                                                            <h4 class="text-sm font-bold text-slate-900 mt-2">${doc.title}</h4>
+                                                            <p class="text-xs text-slate-600 mt-1">${doc.description}</p>
+                                                            <p class="text-[10px] text-slate-500 mt-2"><i class="fa-solid fa-file-pdf text-red-600 mr-1"></i>PDF • ${doc.sizeLabel}</p>
+                                                        </div>
+                                                        <div class="flex gap-2 shrink-0">
+                                                            <a href="${doc.href}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 bg-white border border-slate-300 text-slate-700 text-[11px] font-bold rounded-lg hover:border-maroon-800 hover:text-maroon-800 transition">
+                                                                <i class="fa-solid fa-eye"></i>Lihat Dokumen
+                                                            </a>
+                                                            <a href="${doc.href}" download="${doc.filename}" class="inline-flex items-center gap-1.5 px-3 py-2 bg-maroon-800 text-white text-[11px] font-bold rounded-lg hover:bg-maroon-900 transition">
+                                                                <i class="fa-solid fa-download"></i>Download PDF
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                </article>
+                                            `).join('')}
+                                        </div>
+                                    ` : '<div class="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-xs text-slate-500">Belum tersedia dokumen pembelajaran untuk karya ini.</div>'}
+                                </div>
+                            </div>
+
+                            <div class="space-y-6">
+                                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+                                    <h3 class="text-sm font-bold text-slate-900 mb-4">Statistik & Apresiasi</h3>
+                                    <div class="flex items-center justify-between mb-6">
+                                        <button onclick="likeProject(${p.id})" class="flex-1 py-2.5 bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 rounded-xl font-bold text-xs transition flex items-center justify-center space-x-2 mr-2">
+                                            <i class="fa-solid fa-heart"></i>
+                                            <span>Suka (${p.likes})</span>
+                                        </button>
+                                        <div class="px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-600 font-bold text-xs flex items-center space-x-1">
+                                            <i class="fa-solid fa-eye text-slate-400 mr-1"></i>
+                                            <span>${p.views} Dilihat</span>
+                                        </div>
+                                    </div>
+
+                                    <h4 class="text-xs font-bold text-slate-700 uppercase mb-3">Kolom Komentar Akademik</h4>
+                                    <div class="space-y-3 mb-4 max-h-48 overflow-y-auto">
+                                        ${p.comments.length === 0 ? '<p class="text-xs text-slate-400 italic">Belum ada komentar.</p>' : p.comments.map(c => `
+                                            <div class="bg-white p-3 rounded-xl border border-slate-200 text-xs">
+                                                <strong class="text-slate-900 block mb-1">${c.author}</strong>
+                                                <p class="text-slate-600">${c.text}</p>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+
+                                    <form onsubmit="addComment(event, ${p.id})" class="space-y-3">
+                                        <input type="text" id="comment-input" required placeholder="Tulis tanggapan atau saran..." class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-maroon-800">
+                                        <button type="submit" class="w-full py-2 bg-slate-900 hover:bg-maroon-800 text-white text-xs font-bold rounded-xl transition">Kirim Komentar</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function addComment(e, id) {
+            e.preventDefault();
+            const input = document.getElementById('comment-input');
+            const p = state.projects.find(item => item.id === id);
+            if (p && input.value.trim()) {
+                p.comments.push({
+                    author: state.user.name,
+                    text: input.value.trim()
+                });
+                saveProjects();
+                input.value = '';
+                showToast('Komentar Terkirim', 'Tanggapan Anda berhasil ditambahkan.');
+                render();
+            }
+        }
+
+        function renderUploadView() {
+            draftTeam = []; setTimeout(renderTeamDraft, 0);
+            return `
+                <div class="max-w-4xl mx-auto space-y-6">
+                    <div class="bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 shadow-xl">
+                        <div class="mb-8 border-b border-slate-100 pb-6 flex items-center space-x-4">
+                            <div class="w-14 h-14 rounded-2xl bg-maroon-50 text-maroon-800 flex items-center justify-center text-2xl font-bold">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-2xl font-black text-slate-900">Formulir Pendaftaran & Unggah Karya</h2>
+                                <p class="text-sm text-slate-600">Pilih kategori karya. Formulir akan menyesuaikan persyaratan dokumen secara dinamis.</p>
+                            </div>
+                        </div>
+
+                        <form id="upload-form" class="space-y-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Judul Proyek / Karya</label>
+                                    <input type="text" id="up-title" required placeholder="Contoh: Sistem Informasi E-Arsip" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-maroon-800 font-medium" oninput="updateCoverPreview()">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Kategori Karya</label>
+                                    <select id="up-category" onchange="handleCategoryChange(this.value)" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-maroon-800 font-medium">
+                                        <option value="Software">Software / Perangkat Lunak</option>
+                                        <option value="Karya Ilmiah / Penelitian">Karya Ilmiah / Penelitian</option>
+                                        <option value="Desain UI/UX">Desain UI/UX (Figma)</option>
+                                        <option value="Multimedia / Video">Multimedia / Video / Animasi</option>
+                                        <option value="Hardware / IoT">Hardware / Internet of Things (IoT)</option>
+                                        <option value="Lainnya">Lainnya</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Link Artefak Utama (opsional)</label>
+                                    <input type="url" id="up-artifact" placeholder="https://github.com/..." class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-maroon-800 font-medium">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Nama Dosen Pembimbing / Pengampu</label>
+                                    <input type="text" id="up-lecturer" value="Andy Paul Harianja, ST, M.Kom" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-maroon-800 font-medium">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Deskripsi Singkat Proyek</label>
+                                <textarea id="up-desc" rows="3" required placeholder="Jelaskan fungsi, teknologi, dan tujuan karya Anda..." class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-maroon-800 font-medium"></textarea>
+                            </div>
+
+                            <!-- Dynamic Document Requirements Section -->
+                            <div id="dynamic-docs-section" class="bg-maroon-50/50 border border-maroon-200 rounded-2xl p-6 space-y-4">
+                                <h3 class="text-sm font-bold text-slate-900"><i class="fa-solid fa-file-pdf text-maroon-800 mr-2"></i>Persyaratan Dokumen: <span id="cat-label">Software</span></h3>
+                                <div id="doc-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-3">${renderDocFields('Software')}</div>
+                            </div>
+
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-3">
+                                <h3 class="text-sm font-bold text-slate-900"><i class="fa-solid fa-users text-maroon-800 mr-2"></i>Anggota Kelompok (opsional)</h3>
+                                <div class="flex flex-col sm:flex-row gap-2">
+                                    <input id="team-search" oninput="searchStudents(this.value)" placeholder="Cari nama atau NPM (data demo)" class="flex-1 px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs">
+                                    <select id="team-role" class="px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs">${TEAM_ROLES.map(r=>`<option>${r}</option>`).join('')}</select>
+                                </div>
+                                <div id="team-results" class="space-y-1"></div>
+                                <div id="team-list" class="space-y-2"></div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Thumbnail / Poster Cover Proyek (Gambar)</label>
+                                <input type="file" required accept="image/*" class="w-full text-xs text-slate-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-slate-900 file:text-white hover:file:bg-maroon-800 cursor-pointer">
+                            </div>
+
+                            <!-- Auto-Cover Generator Preview Box -->
+                            <div class="bg-slate-900 rounded-2xl p-6 text-white space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="text-sm font-bold text-yellow-400 flex items-center">
+                                        <i class="fa-solid fa-id-badge mr-2"></i> Preview Auto-Cover Generator Karyaku
+                                    </h3>
+                                    <span class="text-[10px] bg-white/10 px-2 py-0.5 rounded text-slate-300">Otomatis Dibuat Sistem</span>
+                                </div>
+                                <div id="cover-preview-box" class="bg-white text-slate-900 p-6 rounded-xl border-4 border-maroon-800 text-center space-y-3 shadow-inner">
+                                    <div class="flex justify-center mb-2">${officialLogoHTML('w-12 h-12')}</div>
+                                    <div class="text-[10px] font-bold text-maroon-800 uppercase tracking-widest">Universitas Katolik Santo Thomas Medan • Fakultas Ilmu Komputer</div>
+                                    <h4 id="preview-title" class="text-base font-black text-slate-900">Judul Proyek Anda Akan Muncul Di Sini</h4>
+                                    <div class="text-xs text-slate-600">
+                                        <p><strong id="preview-author">${state.user.name}</strong> (${state.user.npm})</p>
+                                        <p>${state.user.prodi} • Tahun 2026</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="pt-4 flex items-center justify-end space-x-4">
+                                <button type="button" onclick="navigate('dashboard')" class="px-6 py-3 bg-slate-100 text-slate-700 font-bold rounded-xl text-sm hover:bg-slate-200 transition">Batal</button>
+                                <button type="submit" class="px-8 py-3 bg-maroon-800 hover:bg-maroon-900 text-white font-bold rounded-xl text-sm shadow-lg transition">Kirim Karya ke Antrean Admin</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleCategoryChange(cat) {
+            document.getElementById('cat-label').innerText = cat;
+            document.getElementById('doc-fields').innerHTML = renderDocFields(cat);
+        }
+
+        function updateCoverPreview() {
+            const titleVal = document.getElementById('up-title').value;
+            const pTitle = document.getElementById('preview-title');
+            if (titleVal.trim()) {
+                pTitle.innerText = titleVal;
+            } else {
+                pTitle.innerText = 'Judul Proyek Anda Akan Muncul Di Sini';
+            }
+        }
+
+        function openCreator(npm) {
+            state.selectedCreatorNpm = npm;
+            navigate('creator_profile');
+        }
+
+        function renderCreatorProfile() {
+            const npm = state.selectedCreatorNpm;
+            const project = state.projects.find(item => item.npm === npm);
+            const profile = npm === state.user.npm
+                ? state.user
+                : (project?.creator || project || {});
+            const creatorName = profile.name || profile.author || 'Kreator Karyaku';
+            const works = state.projects.filter(item =>
+                item.npm === npm ||
+                (item.members || []).some(member =>
+                    member.npm === npm && member.status === 'Diterima'
+                )
+            );
+            const approvedWorks = works.filter(item => item.status === 'Disetujui');
+            const collaborative = works.filter(item =>
+                (item.members || []).some(member =>
+                    member.npm === npm && member.status === 'Diterima'
+                )
+            );
+            const privacy = profile.contactPrivacy || {};
+            return `
+                <div class="max-w-5xl mx-auto space-y-6">
+                    <button onclick="navigate('gallery')" class="px-4 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700">
+                        <i class="fa-solid fa-arrow-left mr-2"></i>Kembali ke Galeri
+                    </button>
+                    <div class="bg-maroon-gradient rounded-3xl p-8 text-white shadow-xl">
+                        <div class="flex flex-col sm:flex-row items-center gap-5">
+                            <img src="${esc(profile.avatar || 'https://placehold.co/200x200/6b1d2f/facc15?text=K')}" alt="Avatar ${esc(creatorName)}" class="w-24 h-24 rounded-2xl object-cover border-2 border-white/30">
+                            <div class="text-center sm:text-left">
+                                <h1 class="text-2xl font-black">${esc(creatorName)}</h1>
+                                <p class="text-sm text-slate-200 mt-1">${esc(profile.npm || npm)} • ${esc(profile.prodi || '')}</p>
+                                <p class="text-xs text-slate-300">${esc(profile.faculty || 'Fakultas Ilmu Komputer')} • ${esc(profile.university || 'Universitas Katolik Santo Thomas Medan')}</p>
+                                ${profile.bio ? `<p class="mt-3 text-xs text-slate-200 max-w-xl">${esc(profile.bio)}</p>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                        ${[
+                            ['Portofolio', works.length],
+                            ['Disetujui', approvedWorks.length],
+                            ['Individu', works.filter(item => item.npm === npm && !(item.members || []).length).length],
+                            ['Kolaborasi', collaborative.length]
+                        ].map(([label, value]) => `
+                            <div class="bg-white border border-slate-200 rounded-2xl p-5 text-center">
+                                <div class="text-2xl font-black text-slate-900">${value}</div>
+                                <div class="text-xs text-slate-500">${label}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                        ${approvedWorks.length ? approvedWorks.map(item => `
+                            <div class="bg-white border border-slate-200 rounded-3xl overflow-hidden">
+                                <img src="${item.thumbnail}" alt="Cover ${esc(item.title)}" class="w-full h-44 object-cover">
+                                <div class="p-5">
+                                    <span class="text-[10px] font-bold text-maroon-800">${esc(item.category)}</span>
+                                    <h3 class="font-bold text-slate-900 mt-1">${esc(item.title)}</h3>
+                                    <button onclick='viewProjectDetail(${JSON.stringify(item)})' class="mt-4 px-3 py-2 bg-maroon-800 text-white rounded-xl text-xs font-bold">Lihat Detail</button>
+                                </div>
+                            </div>
+                        `).join('') : '<div class="col-span-full py-12 text-center text-slate-500 text-sm">Belum ada karya yang disetujui.</div>'}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderMyWorksView() {
+            const myWorks = getMyProjects();
+            const categories = ['All', ...new Set(myWorks.map(project => project.category).filter(Boolean))];
+            const filteredWorks = myWorks.filter(project => {
+                const statusMatch = state.myWorkStatus === 'Semua' || project.status === state.myWorkStatus;
+                const categoryMatch = state.myWorkCategory === 'All' || project.category === state.myWorkCategory;
+                const isCollaboration = (project.members || []).some(member =>
+                    member.status === 'Diterima'
+                );
+                const typeMatch = state.myWorkType === 'Semua' ||
+                    (state.myWorkType === 'Individu' && !isCollaboration) ||
+                    (state.myWorkType === 'Kolaborasi' && isCollaboration);
+                const searchMatch = !state.myWorkSearch ||
+                    `${project.title} ${project.category} ${project.desc}`.toLowerCase().includes(state.myWorkSearch.toLowerCase());
+                return statusMatch && categoryMatch && typeMatch && searchMatch;
+            }).sort((a, b) => {
+                const aTime = new Date(a.submittedAtISO || a.submittedAt).getTime();
+                const bTime = new Date(b.submittedAtISO || b.submittedAt).getTime();
+                return state.myWorkSort === 'oldest' ? aTime - bTime : bTime - aTime;
+            });
+            return `
+                <div class="space-y-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h2 class="text-2xl font-black text-slate-900">Karya Saya & Status Pengajuan</h2>
+                            <p class="text-sm text-slate-600">Daftar seluruh proyek yang telah Anda kirimkan beserta status kurasi admin.</p>
+                        </div>
+                        <button onclick="navigate('upload')" class="px-4 py-2.5 bg-maroon-800 text-white text-xs font-bold rounded-xl shadow hover:bg-maroon-900 transition">
+                            <i class="fa-solid fa-plus mr-1"></i> Upload Karya Baru
+                        </button>
+                    </div>
+
+                    <div class="bg-white rounded-3xl border border-slate-200 p-4 shadow-sm space-y-4">
+                        <div class="flex flex-wrap gap-2">
+                            ${['Semua', 'Menunggu Persetujuan', 'Disetujui', 'Ditolak'].map(status => `
+                                <button onclick="setMyWorkStatus('${status}')" class="px-3 py-2 rounded-xl text-xs font-bold ${state.myWorkStatus === status ? 'bg-maroon-800 text-white' : 'bg-slate-50 text-slate-600 border border-slate-200'}">${status}</button>
+                            `).join('')}
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                            <input type="text" value="${esc(state.myWorkSearch)}" oninput="setMyWorkSearch(this.value)" placeholder="Cari judul atau deskripsi..." class="px-3 py-2.5 border border-slate-200 rounded-xl text-xs">
+                            <select onchange="setMyWorkCategory(this.value)" class="px-3 py-2.5 border border-slate-200 rounded-xl text-xs">
+                                ${categories.map(category => `<option value="${esc(category)}" ${state.myWorkCategory === category ? 'selected' : ''}>${category === 'All' ? 'Semua Kategori' : category}</option>`).join('')}
+                            </select>
+                            <select onchange="state.myWorkType=this.value;render()" class="px-3 py-2.5 border border-slate-200 rounded-xl text-xs">
+                                ${['Semua','Individu','Kolaborasi'].map(type => `<option ${state.myWorkType === type ? 'selected' : ''}>${type}</option>`).join('')}
+                            </select>
+                            <select onchange="state.myWorkSort=this.value;render()" class="px-3 py-2.5 border border-slate-200 rounded-xl text-xs">
+                                <option value="newest" ${state.myWorkSort === 'newest' ? 'selected' : ''}>Tanggal Terbaru</option>
+                                <option value="oldest" ${state.myWorkSort === 'oldest' ? 'selected' : ''}>Tanggal Terlama</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm space-y-6">
+                        ${filteredWorks.length === 0 ? `
+                            <div class="py-12 text-center text-slate-400">
+                                <i class="fa-solid fa-folder-open text-4xl mb-3"></i>
+                                <p class="text-sm font-medium">${myWorks.length === 0 ? 'Anda belum mengunggah karya.' : 'Tidak ada karya yang cocok dengan filter.'}</p>
+                            </div>
+                        ` : filteredWorks.map(p => `
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+                                <div class="flex items-start space-x-4">
+                                    <img src="${p.thumbnail}" alt="Thumb" class="w-20 h-20 rounded-xl object-cover border border-slate-300 flex-shrink-0">
+                                    <div>
+                                        <div class="flex items-center space-x-2 mb-1">
+                                            <span class="px-2.5 py-0.5 bg-maroon-50 text-maroon-800 text-xs font-bold rounded">${p.category}</span>
+                                            <span class="text-xs text-slate-400"><i class="fa-regular fa-clock mr-1"></i>${p.submittedAt}</span>
+                                            <span class="px-2.5 py-0.5 text-xs font-bold rounded ${
+                                                p.status === 'Disetujui' ? 'bg-emerald-100 text-emerald-700' :
+                                                (p.status === 'Menunggu Persetujuan' ? 'bg-amber-100 text-amber-700' : 'bg-red-100 text-red-700')
+                                            }">${p.status}</span>
+                                        </div>
+                                        <h4 class="font-bold text-slate-900 text-base mb-1">${p.title}</h4>
+                                        <p class="text-xs text-slate-600 mb-2">${p.desc}</p>
+                                        ${p.status === 'Ditolak' && p.rejectionReason ? `
+                                            <div class="bg-red-50 border border-red-200 p-2.5 rounded-xl text-xs text-red-700 font-semibold">
+                                                <strong>Alasan Penolakan dari Admin:</strong> ${p.rejectionReason}
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-3 w-full sm:w-auto justify-end">
+                                    <button onclick='viewProjectDetail(${JSON.stringify(p)})' class="px-4 py-2.5 bg-slate-900 text-white text-xs font-bold rounded-xl hover:bg-maroon-800 transition">Lihat Detail</button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderProfileView() {
+            const works = getMyProjects();
+            const owned = getOwnedProjects();
+            const collaborationCount = works.filter(project =>
+                (project.members || []).some(member =>
+                    member.npm === state.user.npm && member.status === 'Diterima'
+                )
+            ).length;
+            return `
+                <div class="max-w-4xl mx-auto space-y-6">
+                    <div class="bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 shadow-xl">
+                        <div class="mb-8 border-b border-slate-100 pb-6 flex items-center justify-between">
+                            <div>
+                                <h2 class="text-2xl font-black text-slate-900">Profil Akun Mahasiswa</h2>
+                                <p class="text-sm text-slate-600">Kelola informasi identitas akademis dan preferensi visibilitas kontak publik Anda.</p>
+                            </div>
+                            <button onclick="navigate('dashboard')" class="px-4 py-2 bg-slate-100 text-slate-700 text-xs font-bold rounded-xl hover:bg-slate-200 transition">Kembali</button>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-8">
+                            ${[
+                                ['Total', works.length],
+                                ['Disetujui', works.filter(p => p.status === 'Disetujui').length],
+                                ['Menunggu', works.filter(p => p.status === 'Menunggu Persetujuan').length],
+                                ['Ditolak', works.filter(p => p.status === 'Ditolak').length],
+                                ['Individu', owned.filter(p => !(p.members || []).length).length],
+                                ['Kolaborasi', collaborationCount]
+                            ].map(([label, value]) => `
+                                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center">
+                                    <div class="text-lg font-black text-slate-900">${value}</div>
+                                    <div class="text-[10px] text-slate-500 font-bold">${label}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <form onsubmit="updateProfile(event)" class="space-y-6">
+                            <div class="flex items-center space-x-6 pb-6 border-b border-slate-100">
+                                <img src="${state.user.avatar}" alt="Avatar" class="w-24 h-24 rounded-2xl border-4 border-maroon-800 object-cover shadow-md">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Ganti URL Foto Profil</label>
+                                    <input type="text" id="prof-avatar" value="${state.user.avatar}" class="w-full sm:w-80 px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-maroon-800">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Nama Lengkap & Gelar</label>
+                                    <input type="text" id="prof-name" required value="${state.user.name}" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-maroon-800 font-medium">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-2">NPM</label>
+                                    <input type="text" id="prof-npm" required value="${state.user.npm}" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-maroon-800 font-medium">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Program Studi</label>
+                                    <select id="prof-prodi" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-maroon-800 font-medium">
+                                        <option value="Teknik Informatika" ${state.user.prodi === 'Teknik Informatika' ? 'selected' : ''}>Teknik Informatika</option>
+                                        <option value="Sistem Informasi" ${state.user.prodi === 'Sistem Informasi' ? 'selected' : ''}>Sistem Informasi</option>
+                                        <option value="Sains Data" ${state.user.prodi === 'Sains Data' ? 'selected' : ''}>Sains Data</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Email Kampus</label>
+                                    <input type="email" id="prof-email" required value="${state.user.email}" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-maroon-800 font-medium">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Bio Portofolio</label>
+                                <textarea id="prof-bio" rows="3" placeholder="Ceritakan minat, keahlian, dan fokus karya Anda..." class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-maroon-800 font-medium">${esc(state.user.bio || '')}</textarea>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Nomor Telepon</label>
+                                    <input type="text" id="prof-phone" value="${state.user.phone || ''}" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-maroon-800 font-medium">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-2">WhatsApp</label>
+                                    <input type="text" id="prof-whatsapp" value="${state.user.whatsapp || ''}" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-maroon-800 font-medium">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-2">LinkedIn</label>
+                                    <input type="url" id="prof-linkedin" value="${state.user.linkedin || ''}" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-maroon-800 font-medium">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-2">GitHub</label>
+                                    <input type="url" id="prof-github" value="${state.user.github || ''}" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-maroon-800 font-medium">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-2">Portfolio / Website</label>
+                                <input type="url" id="prof-portfolio" value="${state.user.portfolio || ''}" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-maroon-800 font-medium">
+                            </div>
+
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+                                <h3 class="text-sm font-bold text-slate-900 mb-4">Privasi Kontak Publik</h3>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-700">
+                                    ${['phone','whatsapp','email','linkedin','github','portfolio'].map(key => `
+                                        <label class="flex items-center justify-between gap-3 bg-white border border-slate-200 rounded-xl px-3 py-2">
+                                            <span class="font-semibold capitalize">${key === 'phone' ? 'Telepon' : key === 'whatsapp' ? 'WhatsApp' : key === 'linkedin' ? 'LinkedIn' : key === 'github' ? 'GitHub' : key === 'portfolio' ? 'Portfolio' : 'Email'}</span>
+                                            <input type="checkbox" id="privacy-${key}" ${state.user.contactPrivacy?.[key] ? 'checked' : ''} class="w-4 h-4 text-maroon-800 rounded">
+                                        </label>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <div class="pt-4 flex items-center justify-end">
+                                <button type="submit" class="px-8 py-3 bg-maroon-800 hover:bg-maroon-900 text-white font-bold rounded-xl text-sm shadow-lg transition">Simpan Perubahan Profil</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            `;
+        }
+
+        function updateProfile(e) {
+            e.preventDefault();
+            const previousNpm = state.user.npm;
+            state.user.name = document.getElementById('prof-name').value;
+            state.user.npm = document.getElementById('prof-npm').value;
+            state.user.prodi = document.getElementById('prof-prodi').value;
+            state.user.email = document.getElementById('prof-email').value;
+            state.user.bio = document.getElementById('prof-bio')?.value.trim() || '';
+            state.user.phone = document.getElementById('prof-phone').value.trim();
+            state.user.whatsapp = document.getElementById('prof-whatsapp').value.trim();
+            state.user.linkedin = document.getElementById('prof-linkedin').value.trim();
+            state.user.github = document.getElementById('prof-github').value.trim();
+            state.user.portfolio = document.getElementById('prof-portfolio').value.trim();
+            state.user.avatar = document.getElementById('prof-avatar').value;
+            state.user.contactPrivacy = {
+                phone: document.getElementById('privacy-phone')?.checked || false,
+                whatsapp: document.getElementById('privacy-whatsapp')?.checked || false,
+                email: document.getElementById('privacy-email')?.checked || false,
+                linkedin: document.getElementById('privacy-linkedin')?.checked || false,
+                github: document.getElementById('privacy-github')?.checked || false,
+                portfolio: document.getElementById('privacy-portfolio')?.checked || false
+            };
+            if (previousNpm && previousNpm !== state.user.npm) {
+                state.projects.forEach(project => {
+                    if (project.npm === previousNpm) {
+                        project.npm = state.user.npm;
+                        project.author = state.user.name;
+                        project.prodi = state.user.prodi;
+                    }
+                    (project.members || []).forEach(member => {
+                        if (member.npm === previousNpm) {
+                            member.npm = state.user.npm;
+                            member.name = state.user.name;
+                        }
+                    });
+                });
+                state.activities.forEach(activity => {
+                    if (activity.npm === previousNpm) activity.npm = state.user.npm;
+                });
+                saveProjects();
+            } else {
+                state.projects.forEach(project => {
+                    if (project.npm === state.user.npm) {
+                        project.author = state.user.name;
+                        project.prodi = state.user.prodi;
+                        project.creator = { ...(project.creator || {}), ...state.user };
+                    }
+                });
+                saveProjects();
+            }
+            localStorage.setItem(`karyaku_profile_${state.user.npm}`, JSON.stringify(state.user));
+            localStorage.setItem('karyaku_profile', JSON.stringify(state.user));
+            localStorage.setItem('karyaku_activities', JSON.stringify(state.activities));
+            addActivity('Profil portofolio diperbarui.', 'profile');
+            showToast('Profil Diperbarui', 'Informasi identitas akun dan pengaturan kontak publik berhasil disimpan.');
+            render();
+        }
+
+        function renderSopView() {
+            return `
+                <div class="max-w-5xl mx-auto space-y-6">
+                    <div class="bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 shadow-xl">
+                        <div class="text-center max-w-2xl mx-auto mb-10">
+                            <h2 class="text-2xl font-black text-slate-900">Standard Operating Procedure (SOP) & Panduan</h2>
+                            <p class="text-sm text-slate-600 mt-2">Panduan operasional lengkap tata cara pendaftaran, pengunggahan karya, antrean kurasi admin, hingga perlindungan hak cipta di Karyaku.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            ${state.sopList.map(s => `
+                                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden">
+                                    <div class="absolute top-4 right-4 text-3xl font-black text-maroon-800/10">${s.step}</div>
+                                    <div>
+                                        <div class="w-10 h-10 rounded-xl bg-maroon-800 text-white font-bold flex items-center justify-center text-sm mb-4 shadow-md">
+                                            ${s.step}
+                                        </div>
+                                        <h3 class="font-bold text-slate-900 text-base mb-2">${s.title}</h3>
+                                        <p class="text-xs text-slate-600 leading-relaxed">${s.desc}</p>
+                                    </div>
+                                    <div class="mt-6 pt-4 border-t border-slate-200 text-[11px] font-semibold text-maroon-800">
+                                        <i class="fa-solid fa-circle-check mr-1"></i> FIKOM Unika Santo Thomas
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderSettingsView() {
+            return `
+                <div class="max-w-4xl mx-auto space-y-6">
+                    <div class="bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 shadow-xl">
+                        <h2 class="text-2xl font-black text-slate-900 mb-2">Pengaturan Sistem</h2>
+                        <p class="text-sm text-slate-600 mb-6">Kelola preferensi akun dan notifikasi Anda.</p>
+                        <div class="space-y-4">
+                            <label class="flex items-center space-x-3 p-4 bg-slate-50 rounded-xl border border-slate-200 cursor-pointer">
+                                <input type="checkbox" id="pref-email" ${state.preferences.emailNotifications ? 'checked' : ''} class="w-4 h-4 text-maroon-800 rounded">
+                                <span class="text-xs font-semibold text-slate-700">Terima notifikasi email saat karya disetujui atau ditolak admin.</span>
+                            </label>
+                            <label class="flex items-center space-x-3 p-4 bg-slate-50 rounded-xl border border-slate-200 cursor-pointer">
+                                <input type="checkbox" id="pref-public" ${state.preferences.publicDirectory ? 'checked' : ''} class="w-4 h-4 text-maroon-800 rounded">
+                                <span class="text-xs font-semibold text-slate-700">Tampilkan profil saya di direktori mahasiswa aktif.</span>
+                            </label>
+                            <label class="flex items-center space-x-3 p-4 bg-slate-50 rounded-xl border border-slate-200 cursor-pointer">
+                                <input type="checkbox" id="pref-reduced" ${state.preferences.reducedMotion ? 'checked' : ''} class="w-4 h-4 text-maroon-800 rounded">
+                                <span class="text-xs font-semibold text-slate-700">Kurangi animasi antarmuka.</span>
+                            </label>
+                        </div>
+                        <button onclick="saveSettings()" class="mt-6 px-6 py-3 bg-maroon-800 text-white rounded-xl text-xs font-bold">Simpan Pengaturan</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function saveSettings() {
+            state.preferences = {
+                emailNotifications: document.getElementById('pref-email')?.checked || false,
+                publicDirectory: document.getElementById('pref-public')?.checked || false,
+                reducedMotion: document.getElementById('pref-reduced')?.checked || false
+            };
+            localStorage.setItem('karyaku_preferences', JSON.stringify(state.preferences));
+            addActivity('Preferensi pengaturan diperbarui.', 'profile');
+            showToast('Pengaturan Disimpan', 'Preferensi akun berhasil disimpan di browser.');
+            render();
+        }
+
+        function setAuthRole(role) {
+            state.authRole = role;
+            render();
+        }
+
+        function setAuthMode(mode) {
+            state.authMode = mode;
+            render();
+        }
+
+        function attachListeners() {
+            const authForm = document.getElementById('auth-form');
+            if (authForm) {
+                authForm.onsubmit = (e) => {
+                    e.preventDefault();
+                    if (state.authRole === 'admin') {
+                        state.user.role = 'admin';
+                        state.user.name = 'Admin Fakultas FIKOM';
+                        showToast('Login Admin Berhasil', 'Selamat datang di Dashboard Admin Fakultas!');
+                        navigate('admin_dashboard');
+                    } else {
+                        state.user.role = 'student';
+                        state.user.npm = document.getElementById('auth-npm').value;
+                        if (state.authMode === 'register') {
+                            state.user.name = document.getElementById('reg-name').value;
+                        }
+                        const prodiEl = document.getElementById('auth-prodi');
+                        if (prodiEl) state.user.prodi = prodiEl.value;
+                        const storedProfile = safeReadJSON(`karyaku_profile_${state.user.npm}`, null);
+                        if (storedProfile) state.user = { ...state.user, ...storedProfile, role: 'student' };
+                        if (state.authMode === 'register') {
+                            localStorage.setItem(`karyaku_profile_${state.user.npm}`, JSON.stringify(state.user));
+                        }
+                        showToast('Autentikasi Berhasil', `Selamat datang kembali, ${state.user.name}!`);
+                        navigate('dashboard');
+                    }
+                };
+            }
+
+            const uploadForm = document.getElementById('upload-form');
+            if (uploadForm) {
+                uploadForm.onsubmit = (e) => {
+                    e.preventDefault();
+                    const cat = document.getElementById('up-category').value;
+                    const title = document.getElementById('up-title').value.trim();
+                    const errs = validateUpload(cat);
+                    if (state.projects.some(p => p.npm === state.user.npm && p.title.toLowerCase() === esc(title).toLowerCase())) errs.push('Anda sudah mengajukan karya dengan judul yang sama.');
+                    if (errs.length) return showToast('Formulir belum lengkap', errs[0] + (errs.length > 1 ? ` (+${errs.length-1} masalah lain)` : ''), true);
+                    const newProj = {
+                        id: Math.max(0, ...state.projects.map(p => p.id)) + 1,
+                        title: esc(title),
+                        category: cat,
+                        lecturer: esc(document.getElementById('up-lecturer').value),
+                        author: state.user.name,
+                        npm: state.user.npm,
+                        prodi: state.user.prodi,
+                        desc: esc(document.getElementById('up-desc').value),
+                        artifactLink: esc(document.getElementById('up-artifact').value) || '#',
+                        thumbnail: createProjectCover(cat, esc(title), state.projects.length),
+                        status: 'Menunggu Persetujuan',
+                        rejectionReason: '',
+                        submittedAtISO: new Date().toISOString(),
+                        submittedAt: new Date().toLocaleString('id-ID', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' }),
+                        likes: 0,
+                        views: 1,
+                        docs: collectDocs(cat),
+                        members: draftTeam.map(m => ({...m})),
+                        comments: [],
+                        creator: { ...state.user }
+                    };
+                    state.projects.unshift(newProj);
+                    saveProjects();
+                    addActivity(`Mengunggah karya "${title}".`, 'upload');
+                    showToast('Karya Berhasil Dikirim', 'Karya masuk ke antrean admin. Target pemeriksaan maksimal 24 jam.');
+                    navigate('my_works');
+                };
+            }
+        }
+
+        window.onload = () => {
+            render();
+        };
+
+        window.addEventListener('storage', (event) => {
+            if (event.key === 'karyaku_projects') {
+                const freshProjects = safeReadJSON('karyaku_projects', null);
+                if (Array.isArray(freshProjects)) {
+                    state.projects = freshProjects;
+                    if (state.currentView !== 'auth') render();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
