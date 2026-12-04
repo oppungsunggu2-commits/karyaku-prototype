@@ -32,6 +32,20 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         body { font-family: 'Inter', sans-serif; }
+        :root {
+            --karyaku-bg: #120B0E;
+            --karyaku-panel: #1D1217;
+            --karyaku-panel-soft: #25171D;
+            --karyaku-hover: #302027;
+            --karyaku-border: rgba(251, 191, 36, 0.16);
+            --karyaku-border-hover: rgba(251, 191, 36, 0.35);
+            --karyaku-maroon: #701D36;
+            --karyaku-gold: #FBBF24;
+            --karyaku-gold-soft: #E5C98F;
+            --karyaku-text: #F9FAFB;
+            --karyaku-secondary: #E2E8F0;
+            --karyaku-muted: #A1A1AA;
+        }
         .bg-maroon-gradient {
             background: linear-gradient(135deg, #6b1d2f 0%, #380c16 100%);
         }
@@ -50,20 +64,12 @@
             from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        :root {
-            --karyaku-bg: #09070a;
-            --karyaku-panel: rgba(24, 18, 24, 0.88);
-            --karyaku-panel-soft: rgba(38, 27, 36, 0.72);
-            --karyaku-border: rgba(255, 213, 158, 0.12);
-            --karyaku-maroon: #701d36;
-            --karyaku-gold: #d9ae68;
-        }
         body {
             background:
-                radial-gradient(circle at 12% 8%, rgba(112, 29, 54, 0.22), transparent 24rem),
-                radial-gradient(circle at 88% 14%, rgba(217, 174, 104, 0.08), transparent 20rem),
+                radial-gradient(circle at 12% 8%, rgba(112, 29, 54, 0.20), transparent 24rem),
+                radial-gradient(circle at 88% 14%, rgba(251, 191, 36, 0.055), transparent 20rem),
                 var(--karyaku-bg) !important;
-            color: #e8e1e5 !important;
+            color: var(--karyaku-secondary) !important;
         }
         body::before {
             content: "";
@@ -79,31 +85,36 @@
         aside.bg-white,
         footer.bg-white,
         .bg-white {
-            background: var(--karyaku-panel) !important;
+            background: rgba(29, 18, 23, 0.96) !important;
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
         }
         .border-slate-100, .border-slate-200, .border-slate-300 { border-color: var(--karyaku-border) !important; }
-        .bg-slate-50, .bg-slate-100 { background: rgba(255,255,255,.045) !important; }
+        .bg-slate-50, .bg-slate-100 { background: rgba(255,255,255,.035) !important; }
         .bg-slate-900 { background: rgba(12, 9, 12, .94) !important; }
-        .text-slate-900, .text-slate-800 { color: #f7f2f4 !important; }
-        .text-slate-700, .text-slate-600 { color: #d1c7cc !important; }
-        .text-slate-500, .text-slate-400 { color: #9d9298 !important; }
-        .text-slate-300 { color: #c8bdc2 !important; }
+        .text-slate-900, .text-slate-800 { color: var(--karyaku-text) !important; }
+        .text-slate-700, .text-slate-600 { color: var(--karyaku-secondary) !important; }
+        .text-slate-500, .text-slate-400 { color: var(--karyaku-muted) !important; }
+        .text-slate-300 { color: #CBD5E1 !important; }
         .bg-maroon-gradient {
             background:
                 linear-gradient(135deg, rgba(112,29,54,.96), rgba(49,12,27,.98)),
-                radial-gradient(circle at 85% 20%, rgba(217,174,104,.18), transparent 18rem) !important;
+                radial-gradient(circle at 85% 20%, rgba(251,191,36,.14), transparent 18rem) !important;
             box-shadow: 0 24px 60px rgba(0,0,0,.38), inset 0 1px rgba(255,255,255,.08);
         }
         .bg-maroon-50 { background: rgba(112,29,54,.18) !important; }
-        .text-maroon-800, .text-maroon-900 { color: #e1b778 !important; }
+        .text-maroon-800, .text-maroon-900 { color: var(--karyaku-gold-soft) !important; }
         .bg-maroon-800 { background: linear-gradient(135deg, #70203a, #9a304f) !important; }
         .hover\:bg-maroon-900:hover { background: #70203a !important; }
         .shadow-sm, .shadow-lg, .shadow-xl, .shadow-2xl { box-shadow: 0 18px 45px rgba(0,0,0,.28) !important; }
         .rounded-2xl, .rounded-3xl {
             border-color: var(--karyaku-border);
             transform-style: preserve-3d;
+        }
+        button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
+        button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+            outline: 2px solid var(--karyaku-gold);
+            outline-offset: 3px;
         }
         main button, main a, .premium-card {
             transition: transform .22s ease, border-color .22s ease, background .22s ease, box-shadow .22s ease;
@@ -112,7 +123,7 @@
             filter: brightness(1.06);
         }
         .grid > div.bg-white:hover, .bg-white.rounded-3xl:hover {
-            border-color: rgba(217,174,104,.28);
+            border-color: var(--karyaku-border-hover);
             transform: translateY(-3px);
         }
         input, textarea, select {
@@ -121,9 +132,139 @@
             color: #f6f1f3 !important;
         }
         input::placeholder, textarea::placeholder { color: #81787d !important; }
-        input:focus, textarea:focus, select:focus { border-color: #b45d77 !important; box-shadow: 0 0 0 3px rgba(112,29,54,.22) !important; }
+        input:focus, textarea:focus, select:focus { border-color: var(--karyaku-gold) !important; box-shadow: 0 0 0 3px rgba(251,191,36,.12) !important; }
+        option { background: #1D1217; color: #F9FAFB; }
+        table { border-collapse: separate; border-spacing: 0; }
+        th { color: #F9FAFB !important; background: rgba(112,29,54,.24); }
+        td { color: #CBD5E1 !important; }
+        tr { border-color: var(--karyaku-border) !important; }
+        #toast {
+            background: #25171D !important;
+            border-color: var(--karyaku-border-hover) !important;
+        }
+        #toast-icon { color: var(--karyaku-gold) !important; }
+        header { min-height: 72px; }
+        header img { border-radius: 12px; }
+        aside { position: relative; }
+        main { min-width: 0; }
+        .overflow-x-auto { scrollbar-width: thin; scrollbar-color: #4a2633 #120B0E; }
         ::-webkit-scrollbar-track { background: #100c10; }
         ::-webkit-scrollbar-thumb { background: #4a2633; }
+        html, body, #app, main, .app-shell, .page-content {
+            background-color: var(--karyaku-bg);
+        }
+        main {
+            background: var(--karyaku-bg) !important;
+            min-height: calc(100vh - 72px);
+        }
+        .bg-slate-800, .bg-slate-700 {
+            background: var(--karyaku-panel-soft) !important;
+        }
+        .text-yellow-400, .text-orange-500 {
+            color: var(--karyaku-gold) !important;
+        }
+        .placeholder\:text-slate-400::placeholder { color: var(--karyaku-muted) !important; }
+        .badge-success { background: rgba(16,185,129,.16); color: #6EE7B7; }
+        .badge-warning { background: rgba(245,158,11,.16); color: #FCD34D; }
+        .badge-danger { background: rgba(239,68,68,.16); color: #FCA5A5; }
+        .badge-info { background: rgba(59,130,246,.16); color: #93C5FD; }
+        .sidebar-menu-label { transition: opacity .18s ease, width .18s ease; white-space: nowrap; }
+        .sidebar-toggle,
+        .mobile-menu-button {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            border: 1px solid var(--karyaku-border);
+            background: var(--karyaku-panel) !important;
+            color: var(--karyaku-secondary) !important;
+        }
+        .sidebar-toggle:hover,
+        .mobile-menu-button:hover {
+            background: var(--karyaku-hover) !important;
+            border-color: var(--karyaku-border-hover);
+        }
+        #sidebar button:not(.bg-maroon-800):hover,
+        #sidebar button:not(.bg-maroon-800):focus-visible {
+            background: rgba(190, 18, 60, 0.24) !important;
+            color: #FFFFFF !important;
+            border: 1px solid rgba(251, 191, 36, 0.35) !important;
+        }
+        #sidebar button.bg-maroon-800 {
+            background: linear-gradient(135deg, #701D36, #881337) !important;
+            color: #FFFFFF !important;
+            border: 1px solid rgba(251, 191, 36, 0.24) !important;
+        }
+        .btn-reset,
+        .btn-secondary,
+        button.bg-white.border-slate-200,
+        button.bg-white.border-slate-300,
+        button.bg-slate-100,
+        button.bg-slate-200 {
+            background: rgba(255, 255, 255, 0.08) !important;
+            color: #FBBF24 !important;
+            border: 1px solid rgba(251, 191, 36, 0.40) !important;
+        }
+        .btn-reset:hover,
+        .btn-secondary:hover,
+        button.bg-white.border-slate-200:hover,
+        button.bg-white.border-slate-300:hover,
+        button.bg-slate-100:hover,
+        button.bg-slate-200:hover {
+            background: rgba(251, 191, 36, 0.20) !important;
+            color: #FFFFFF !important;
+            border-color: rgba(251, 191, 36, 0.40) !important;
+        }
+        h1, h2, h3, h4 {
+            color: #F9FAFB;
+            font-weight: 700;
+        }
+        main p, main li {
+            color: #E2E8F0;
+            line-height: 1.6;
+        }
+        main .text-slate-500,
+        main .text-slate-400,
+        main .text-slate-600 {
+            color: #CBD5E1 !important;
+        }
+        main .text-slate-700,
+        main .text-slate-800,
+        main .text-slate-900 {
+            color: #F9FAFB !important;
+        }
+        main .line-clamp-1,
+        main .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        main .line-clamp-1 { -webkit-line-clamp: 1; }
+        main .line-clamp-2 { -webkit-line-clamp: 2; }
+        .gallery-card-category {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            width: fit-content;
+            margin-bottom: 10px;
+            padding: 5px 9px;
+            border: 1px solid rgba(251, 191, 36, 0.20);
+            border-radius: 999px;
+            color: #FCDFA0 !important;
+            font-size: 10px;
+            font-weight: 800;
+        }
+        .gallery-card-category.software { background: linear-gradient(135deg, rgba(190,18,60,.34), rgba(112,29,54,.18)); }
+        .gallery-card-category.research { background: linear-gradient(135deg, rgba(59,130,246,.24), rgba(30,64,175,.12)); }
+        .gallery-card-category.uiux { background: linear-gradient(135deg, rgba(168,85,247,.24), rgba(88,28,135,.12)); }
+        .gallery-card-category.video { background: linear-gradient(135deg, rgba(249,115,22,.24), rgba(124,45,18,.12)); }
+        .gallery-card-category.iot { background: linear-gradient(135deg, rgba(16,185,129,.24), rgba(6,95,70,.12)); }
+        .gallery-card-category.other { background: linear-gradient(135deg, rgba(251,191,36,.20), rgba(180,83,9,.10)); }
+        .mobile-menu-button,
+        .sidebar-close-button,
+        .drawer-backdrop { display: none; }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
         }
@@ -132,6 +273,156 @@
         ::-webkit-scrollbar-track { background: #f1f5f9; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
         ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        @media (min-width: 1025px) {
+            .app-shell {
+                display: flex;
+                flex-direction: row;
+                align-items: stretch;
+            }
+            #sidebar {
+                position: sticky;
+                top: 72px;
+                width: 256px;
+                min-width: 256px;
+                height: calc(100vh - 72px);
+                min-height: calc(100vh - 72px);
+                transition: width .24s ease, min-width .24s ease, padding .24s ease;
+                overflow: hidden;
+            }
+            .app-shell.sidebar-collapsed #sidebar {
+                width: 76px;
+                min-width: 76px;
+                padding-left: 10px !important;
+                padding-right: 10px !important;
+            }
+            .app-shell.sidebar-collapsed #sidebar .sidebar-menu-label,
+            .app-shell.sidebar-collapsed #sidebar .menu-heading {
+                opacity: 0;
+                width: 0;
+                display: none;
+            }
+            .app-shell.sidebar-collapsed #sidebar button {
+                justify-content: center;
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+            }
+            .app-shell.sidebar-collapsed #sidebar button i {
+                margin: 0;
+            }
+            #sidebar button { position: relative; }
+            .app-shell.sidebar-collapsed #sidebar button span { pointer-events: none; }
+        }
+        @media (max-width: 1024px) {
+            header { min-height: 64px; }
+            header > div { height: 64px !important; }
+            .mobile-menu-button { display: inline-flex; }
+            .sidebar-toggle { display: none; }
+            .app-shell { display: block !important; }
+            .category-scroll {
+                width: 100%;
+                flex-wrap: nowrap !important;
+                overflow-x: auto;
+                overscroll-behavior-inline: contain;
+                scrollbar-width: none;
+                -webkit-overflow-scrolling: touch;
+            }
+            .category-scroll::-webkit-scrollbar { display: none; }
+            .category-scroll button { flex: 0 0 auto; }
+            #sidebar {
+                position: fixed;
+                inset: 0 auto 0 0;
+                width: min(286px, calc(100vw - 44px));
+                min-width: 0;
+                height: 100dvh;
+                z-index: 70;
+                transform: translateX(-102%);
+                transition: transform .26s cubic-bezier(.22,.61,.36,1);
+                border-right: 1px solid var(--karyaku-border-hover) !important;
+                padding: 18px 14px !important;
+                overflow-y: auto;
+                box-shadow: 24px 0 60px rgba(0,0,0,.48);
+            }
+            #sidebar.drawer-open { transform: translateX(0); }
+            .sidebar-close-button {
+                display: inline-flex;
+                width: 38px;
+                height: 38px;
+                align-items: center;
+                justify-content: center;
+                border-radius: 10px;
+                margin-left: auto;
+                border: 1px solid var(--karyaku-border);
+                color: var(--karyaku-secondary) !important;
+                background: var(--karyaku-panel-soft) !important;
+            }
+            .drawer-backdrop {
+                display: block;
+                position: fixed;
+                inset: 0;
+                z-index: 65;
+                background: rgba(0,0,0,.65);
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+                transition: opacity .22s ease, visibility .22s ease;
+                border: 0;
+            }
+            .drawer-backdrop.visible {
+                opacity: 1;
+                visibility: visible;
+                pointer-events: auto;
+            }
+            body.drawer-lock { overflow: hidden; }
+            main {
+                width: 100%;
+                min-height: calc(100vh - 64px);
+                padding: 1.25rem !important;
+                overflow-x: hidden;
+            }
+        }
+        @media (max-width: 639px) {
+            header .max-w-7xl { padding-left: 10px; padding-right: 10px; }
+            .header-brand-name { max-width: 92px; }
+            .header-user-copy { display: none; }
+            .welcome-banner-row,
+            .welcome-banner-row > div,
+            .welcome-banner-row > div > div {
+                width: 100%;
+            }
+            .welcome-banner-row button {
+                width: 100%;
+            }
+            #toast {
+                left: 12px; right: 12px; bottom: 12px; max-width: none;
+            }
+            main h2, main .text-2xl {
+                font-size: 1.25rem !important; line-height: 1.35;
+            }
+            main .text-lg { font-size: 1rem !important; }
+            main .grid { min-width: 0; }
+            main button, main select, main input { max-width: 100%; }
+            main table {
+                display: block;
+                width: 100%;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+            main .p-8, main .p-6 { padding: 1rem !important; }
+            main .rounded-3xl, main .rounded-2xl { border-radius: 18px; }
+            .bg-maroon-gradient { padding: 1.25rem !important; }
+            .bg-maroon-gradient img { width: 64px; height: 64px; }
+            .category-scroll {
+                width: 100%;
+                flex-wrap: nowrap !important;
+                overflow-x: auto;
+                overscroll-behavior-inline: contain;
+                scrollbar-width: none;
+                -webkit-overflow-scrolling: touch;
+                padding-bottom: 4px;
+            }
+            .category-scroll::-webkit-scrollbar { display: none; }
+            .category-scroll button { flex: 0 0 auto; }
+        }
     </style>
 </head>
 <body class="h-full bg-slate-100 text-slate-800 antialiased flex flex-col">
@@ -619,6 +910,8 @@
             currentView: 'auth',
             authRole: 'student',
             authMode: 'login',
+            sidebarCollapsed: false,
+            drawerOpen: false,
             user: {
                 name: 'Ardinos Aritonang',
                 npm: '250840048',
@@ -913,7 +1206,52 @@
             }, 3500);
         }
 
+        function toggleDesktopSidebar() {
+            if (window.matchMedia('(max-width: 1024px)').matches) {
+                openSidebarDrawer();
+                return;
+            }
+            state.sidebarCollapsed = !state.sidebarCollapsed;
+            render();
+        }
+
+        function openSidebarDrawer() {
+            state.drawerOpen = true;
+            const sidebar = document.getElementById('sidebar');
+            const backdrop = document.getElementById('drawer-backdrop');
+            const menuButton = document.querySelector('.mobile-menu-button');
+            if (sidebar) {
+                sidebar.classList.add('drawer-open');
+                sidebar.setAttribute('aria-hidden', 'false');
+            }
+            if (backdrop) backdrop.classList.add('visible');
+            if (menuButton) menuButton.setAttribute('aria-expanded', 'true');
+            document.body.classList.add('drawer-lock');
+        }
+
+        function closeSidebarDrawer() {
+            state.drawerOpen = false;
+            const sidebar = document.getElementById('sidebar');
+            const backdrop = document.getElementById('drawer-backdrop');
+            const menuButton = document.querySelector('.mobile-menu-button');
+            if (sidebar) {
+                sidebar.classList.remove('drawer-open');
+                sidebar.setAttribute('aria-hidden', 'true');
+            }
+            if (backdrop) backdrop.classList.remove('visible');
+            if (menuButton) menuButton.setAttribute('aria-expanded', 'false');
+            document.body.classList.remove('drawer-lock');
+        }
+
+        if (!window.__karyakuNavigationKeyListener) {
+            window.__karyakuNavigationKeyListener = true;
+            window.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape' && state.drawerOpen) closeSidebarDrawer();
+            });
+        }
+
         function navigate(view, data = null) {
+            closeSidebarDrawer();
             state.currentView = view;
             if (data) state.selectedProject = data;
             render();
@@ -928,12 +1266,13 @@
                 const isAdmin = state.user.role === 'admin';
                 app.innerHTML = `
                     ${renderNavbar()}
-                    <div class="flex-grow flex flex-col md:flex-row">
+                    <div class="app-shell flex-grow ${state.sidebarCollapsed ? 'sidebar-collapsed' : ''}">
                         ${renderSidebar()}
                         <main class="flex-grow p-4 sm:p-8 animate-fade-in bg-slate-100 overflow-y-auto">
                             ${isAdmin ? renderAdminContent() : renderStudentContent()}
                         </main>
                     </div>
+                    <button id="drawer-backdrop" type="button" class="drawer-backdrop" aria-label="Tutup menu navigasi" onclick="closeSidebarDrawer()"></button>
                     ${renderFooter()}
                 `;
             }
@@ -1023,23 +1362,31 @@
             return `
                 <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
                     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-                        <div class="flex items-center space-x-3 cursor-pointer" onclick="navigate('${isAdmin ? 'admin_dashboard' : 'dashboard'}')">
-                            ${officialLogoHTML('w-11 h-11')}
-                            <div>
-                                <span class="text-lg font-black text-slate-900 tracking-tight">KARYAKU</span>
-                                <p class="text-[9px] text-maroon-800 font-bold tracking-wider">FIKOM UNIKA MEDAN</p>
+                        <div class="flex items-center gap-2">
+                            <button type="button" class="mobile-menu-button" aria-controls="sidebar" aria-expanded="${state.drawerOpen}" aria-label="Buka menu navigasi" onclick="openSidebarDrawer()">
+                                <i class="fa-solid fa-bars"></i>
+                            </button>
+                            <button type="button" class="sidebar-toggle" aria-controls="sidebar" aria-expanded="${!state.sidebarCollapsed}" aria-label="${state.sidebarCollapsed ? 'Tampilkan sidebar' : 'Sembunyikan sidebar'}" onclick="toggleDesktopSidebar()">
+                                <i class="fa-solid ${state.sidebarCollapsed ? 'fa-angles-right' : 'fa-angles-left'}"></i>
+                            </button>
+                            <div class="flex items-center space-x-3 cursor-pointer" onclick="navigate('${isAdmin ? 'admin_dashboard' : 'dashboard'}')">
+                                ${officialLogoHTML('w-11 h-11')}
+                                <div class="header-brand-name">
+                                    <span class="text-lg font-black text-slate-900 tracking-tight">KARYAKU</span>
+                                    <p class="text-[9px] text-maroon-800 font-bold tracking-wider">FIKOM UNIKA MEDAN</p>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="flex items-center space-x-4">
-                            <div class="flex items-center space-x-3 cursor-pointer p-1.5 rounded-xl hover:bg-slate-100 transition" onclick="navigate('${isAdmin ? 'admin_dashboard' : 'profile'}')">
-                                <div class="hidden sm:block text-right">
+                        <div class="flex items-center gap-2 sm:gap-3">
+                            <button type="button" class="flex items-center gap-2 cursor-pointer p-1.5 rounded-xl hover:bg-slate-100 transition" onclick="navigate('${isAdmin ? 'admin_dashboard' : 'profile'}')" aria-label="Buka profil akun">
+                                <div class="header-user-copy hidden sm:block text-right">
                                     <div class="text-sm font-bold text-slate-900">${state.user.name}</div>
                                     <div class="text-xs text-maroon-800 font-semibold">${isAdmin ? 'Admin Fakultas' : state.user.npm}</div>
                                 </div>
-                                <img src="${state.user.avatar}" alt="Avatar" class="w-10 h-10 rounded-full border-2 border-maroon-800 object-cover shadow-sm">
-                            </div>
-                            <button onclick="navigate('auth')" title="Keluar" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-red-50 hover:text-red-600 text-slate-600 transition flex items-center justify-center">
+                                <img src="${state.user.avatar}" alt="Avatar ${state.user.name}" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border-2 border-maroon-800 object-cover shadow-sm">
+                            </button>
+                            <button type="button" onclick="navigate('auth')" title="Keluar" aria-label="Keluar dari akun" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-red-50 hover:text-red-600 text-slate-600 transition flex items-center justify-center">
                                 <i class="fa-solid fa-power-off"></i>
                             </button>
                         </div>
@@ -1065,12 +1412,17 @@
             ];
 
             return `
-                <aside class="w-full md:w-64 bg-white border-r border-slate-200 p-4 flex flex-col space-y-1 flex-shrink-0">
-                    <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3 mb-2">Menu Navigasi</div>
+                <aside id="sidebar" class="w-full md:w-64 bg-white border-r border-slate-200 p-4 flex flex-col space-y-1 flex-shrink-0 ${state.drawerOpen ? 'drawer-open' : ''}">
+                    <div class="flex items-center mb-2">
+                        <div class="menu-heading text-[10px] font-bold text-slate-400 uppercase tracking-wider px-3">Menu Navigasi</div>
+                        <button type="button" class="sidebar-close-button" aria-label="Tutup menu navigasi" onclick="closeSidebarDrawer()">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
                     ${menuItems.map(m => `
-                        <button onclick="navigate('${m.id}')" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-semibold transition ${state.currentView === m.id ? 'bg-maroon-800 text-white shadow-md' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}">
+                        <button type="button" onclick="navigate('${m.id}')" title="${m.label}" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-semibold transition ${state.currentView === m.id ? 'bg-maroon-800 text-white shadow-md' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}">
                             <i class="fa-solid ${m.icon} w-5 text-center"></i>
-                            <span>${m.label}</span>
+                            <span class="sidebar-menu-label">${m.label}</span>
                         </button>
                     `).join('')}
                 </aside>
@@ -1128,8 +1480,8 @@
                     <!-- Welcome Banner -->
                     <div class="bg-maroon-gradient rounded-3xl p-8 text-white shadow-xl relative overflow-hidden">
                         <div class="absolute right-0 top-0 w-96 h-96 bg-orange-600/10 rounded-full blur-3xl pointer-events-none"></div>
-                        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative z-10">
-                            <div class="flex items-center space-x-5">
+                        <div class="welcome-banner-row flex flex-col md:flex-row flex-wrap items-start md:items-center justify-between gap-6 relative z-10">
+                            <div class="flex flex-wrap items-center gap-3 sm:space-x-5">
                                 <img src="${state.user.avatar}" alt="Avatar" class="w-20 h-20 rounded-2xl border-2 border-white/50 object-cover shadow-lg">
                                 <div>
                                     <div class="flex items-center space-x-3">
@@ -1338,12 +1690,12 @@
                                         </div>
                                     </div>
                                     <div class="flex items-center space-x-3 w-full lg:w-auto justify-end">
-                                        <button onclick='viewProjectDetail(${JSON.stringify(p)})' class="px-4 py-2.5 bg-white border border-slate-300 text-slate-700 text-xs font-bold rounded-xl hover:bg-slate-100 transition">Periksa Detail</button>
+                                        <button onclick='viewProjectDetail(${JSON.stringify(p)})' class="btn-secondary px-4 py-2.5 text-xs font-bold rounded-xl transition">Periksa Detail</button>
                                         ${p.status === 'Menunggu Persetujuan' ? `
                                             <button onclick="adminApprove(${p.id})" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition shadow">Setujui</button>
                                             <button onclick="openRejectModal(${p.id})" class="px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white text-xs font-bold rounded-xl transition shadow">Tolak</button>
                                         ` : `
-                                            <button onclick="adminReset(${p.id})" class="px-3 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold rounded-xl transition">Reset</button>
+                                            <button onclick="adminReset(${p.id})" class="btn-reset px-3 py-2 text-xs font-bold rounded-xl transition">Reset</button>
                                         `}
                                     </div>
                                 </div>
@@ -1359,7 +1711,7 @@
             rejectingProjectId = id;
             const modalHTML = `
                 <div id="reject-modal" class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
-                    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+                    <div class="bg-white rounded-3xl max-w-md w-full max-h-[calc(100vh-2rem)] overflow-y-auto p-6 shadow-2xl border border-slate-200 space-y-4">
                         <h3 class="text-lg font-black text-slate-900">Alasan Penolakan Karya</h3>
                         <p class="text-xs text-slate-600">Berikan catatan atau alasan penolakan agar mahasiswa dapat memperbaiki pengajuan mereka.</p>
                         <textarea id="reject-reason-input" rows="3" placeholder="Contoh: Dokumen laporan PDF kurang lengkap atau format cover belum sesuai..." class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-red-500"></textarea>
@@ -1467,7 +1819,7 @@
                     </div>
 
                     <div class="flex flex-wrap items-center justify-between gap-3">
-                        <div class="flex flex-wrap gap-2">
+                        <div class="category-scroll flex flex-wrap gap-2">
                             ${['All', 'Software', 'Karya Ilmiah / Penelitian', 'Desain UI/UX', 'Multimedia / Video', 'Hardware / IoT', 'Lainnya'].map(cat => `
                                 <button onclick="setCategoryFilter('${cat}')" class="px-4 py-2 rounded-xl text-xs font-bold transition ${state.filterCategory === cat ? 'bg-maroon-800 text-white shadow' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'}">
                                     ${cat === 'All' ? 'Semua Kategori' : cat}
@@ -1484,17 +1836,27 @@
                                 <i class="fa-solid fa-folder-open text-4xl mb-3"></i>
                                 <p class="text-sm font-medium">Tidak ada karya yang disetujui ditemukan.</p>
                             </div>
-                        ` : visibleProjects.map(p => `
-                            <div class="bg-white border border-slate-200 rounded-3xl overflow-hidden hover:shadow-xl transition flex flex-col">
+                        ` : visibleProjects.map(p => {
+                            const categoryStyle = {
+                                'Software': ['software', 'fa-code'],
+                                'Karya Ilmiah / Penelitian': ['research', 'fa-flask'],
+                                'Desain UI/UX': ['uiux', 'fa-wand-magic-sparkles'],
+                                'Multimedia / Video': ['video', 'fa-clapperboard'],
+                                'Hardware / IoT': ['iot', 'fa-microchip'],
+                                'Lainnya': ['other', 'fa-layer-group']
+                            }[p.category] || ['other', 'fa-layer-group'];
+                            return `
+                            <div class="gallery-card bg-white border border-slate-200 rounded-3xl overflow-hidden hover:shadow-xl transition flex flex-col">
                                 <div class="relative h-56 bg-slate-900 overflow-hidden">
                                     <img src="${p.thumbnail}" alt="Cover ${p.title}" class="w-full h-full object-cover">
                                 </div>
                                 <div class="p-6 flex-grow flex flex-col justify-between">
                                     <div>
+                                        <span class="gallery-card-category ${categoryStyle[0]}"><i class="fa-solid ${categoryStyle[1]}"></i>${p.category}</span>
                                         <div class="flex items-center justify-between text-xs text-slate-500 mb-2">
                                             <button onclick="openCreator('${esc(p.npm)}')" class="hover:text-maroon-800 transition"><i class="fa-solid fa-user text-maroon-800 mr-1"></i>${esc(p.author)} (${esc(p.prodi)})</button>
                                         </div>
-                                        <h3 class="font-extrabold text-slate-900 text-lg mb-2 line-clamp-1">${p.title}</h3>
+                                        <h3 class="font-extrabold text-slate-900 text-lg mb-2">${p.title}</h3>
                                         <p class="text-xs text-slate-600 mb-4 line-clamp-2">${p.desc}</p>
                                     </div>
                                     <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
@@ -1511,7 +1873,8 @@
                                     </div>
                                 </div>
                             </div>
-                        `).join('')}
+                        `;
+                        }).join('')}
                     </div>
 
                     ${state.galleryLimit < filtered.length ? `
